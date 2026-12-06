@@ -1,0 +1,31 @@
+# Copyright (C) 2026 Thomas Zwirner
+# This file is distributed under the GPL-3.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: starship-console-admin\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-05 23:55+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: starship-console-admin\n"
+
+#: starship-console-admin.php:45
+msgctxt "admin color scheme"
+msgid "LCARS"
+msgstr ""
+
+#. Name of the plugin
+#: starship-console-admin.php
+msgid "Starship Console Admin"
+msgstr ""
+
+#. Description of the plugin
+#: starship-console-admin.php
+msgid "Admin color scheme “LCARS” and a login page in the LCARS style. Companion plugin for the Starship Console theme, but works without it."
+msgstr ""
+
+#. Author of the plugin
+#: starship-console-admin.php
+msgid "Thomas Zwirner"
+msgstr ""

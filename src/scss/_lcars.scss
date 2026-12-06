@@ -1,0 +1,81 @@
+/**
+ * Shared LCARS colors, font and helpers.
+ */
+
+@use "sass:color";
+
+$black: #000;
+$orange: #eb943a;
+$violet: #baa4e5;
+$bluey: #8899ff;
+$red: #cf4f4f;
+$butterscotch: #ea9c72;
+$link-blue: #3b4fd8;
+$link-blue-focus: #2336b2;
+
+/* Darker orange for UI accents on light backgrounds (text contrast ≥ 4.5:1), with its darker variants. */
+$theme-orange: #a85a0f;
+$theme-orange-darker-10: #914d0d;
+$theme-orange-darker-20: #79410b;
+
+/* Lighter orange for hovered primary buttons. */
+$orange-light: #efa85f;
+
+/* Return the channels of a color as "r, g, b" for the "--rgb" custom properties. */
+@function rgb-channels($color) {
+	@return color.channel($color, "red", $space: rgb), color.channel($color, "green", $space: rgb), color.channel($color, "blue", $space: rgb);
+}
+
+$font: Antonio, "Arial Narrow", "Avenir Next Condensed", sans-serif;
+
+/* Height of the bars and stripes of the LCARS frame. */
+$bar: 6px;
+
+@mixin font-face {
+	@font-face {
+		font-family: "Antonio";
+		font-style: normal;
+		font-weight: 100 700;
+		font-display: swap;
+		src: url("../fonts/Antonio-Variable.woff2") format("woff2");
+	}
+}
+
+/* Segmented LCARS bar as a background. */
+@mixin segmented-bar {
+	background: linear-gradient(
+		to right,
+		$orange 0 38%,
+		$black 38% calc(38% + 4px),
+		$butterscotch calc(38% + 4px) 44%,
+		$black 44% calc(44% + 4px),
+		$violet calc(44% + 4px) 70%,
+		$black 70% calc(70% + 4px),
+		$bluey calc(70% + 4px) 94%,
+		$black 94% calc(94% + 4px),
+		$red calc(94% + 4px) 100%
+	);
+}
+
+/* LCARS look of the toolbar: font and segmented bar below it. */
+@mixin admin-bar {
+	#wpadminbar .ab-item,
+	#wpadminbar .ab-label,
+	#wpadminbar .ab-empty-item {
+		font-family: $font;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	#wpadminbar::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -$bar;
+		height: $bar;
+		pointer-events: none;
+		@include segmented-bar;
+	}
+}

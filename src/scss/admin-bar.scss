@@ -1,0 +1,14 @@
+/**
+ * Toolbar in the LCARS style on the front end.
+ *
+ * Loaded on the front end for users who selected the color scheme “LCARS”.
+ * Uses the admin bar part of the core color scheme sources plus the LCARS font
+ * and the segmented bar.
+ */
+
+@use "config";
+@use "wp-core/admin-bar";
+@use "lcars";
+
+@include lcars.font-face;
+@include lcars.admin-bar;

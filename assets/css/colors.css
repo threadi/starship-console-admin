@@ -1,0 +1,1011 @@
+@charset "UTF-8";
+/**
+ * Admin color scheme “LCARS”.
+ *
+ * Part 1 builds the color scheme from the WordPress core sources
+ * (src/scss/wp-core/, taken from WordPress 7.1.5), just like the bundled
+ * schemes do. Part 2 adds LCARS shapes and the font Antonio.
+ */
+/**
+ * Configuration of the WordPress core color scheme sources for “LCARS”.
+ *
+ * Must be loaded before wp-core/admin or wp-core/admin-bar.
+ */
+/**
+ * Shared LCARS colors, font and helpers.
+ */
+/* Darker orange for UI accents on light backgrounds (text contrast ≥ 4.5:1), with its darker variants. */
+/* Lighter orange for hovered primary buttons. */
+/* Return the channels of a color as "r, g, b" for the "--rgb" custom properties. */
+/* Height of the bars and stripes of the LCARS frame. */
+/* Segmented LCARS bar as a background. */
+/* LCARS look of the toolbar: font and segmented bar below it. */
+/* -------------------------------------------------- Part 1: color scheme */
+/*
+ * Button mixin - creates a primary button effect.
+ * Uses CSS custom properties for theme color support across color schemes.
+ */
+/*
+ * Secondary button mixin - outlined style with theme color.
+ * Matches Gutenberg's .is-secondary button variant.
+ */
+/*
+ * Tertiary button mixin - transparent background, gray text.
+ */
+/**
+ * This function name uses British English to maintain backward compatibility, as developers
+ * may use the function in their own admin CSS files. See #56811.
+ */
+body {
+  background: #f0f0f0;
+}
+
+/* Links */
+a {
+  color: #3b4fd8;
+}
+a:hover, a:active, a:focus {
+  color: #2336b2;
+}
+
+#post-body .misc-pub-post-status:before,
+#post-body #visibility:before,
+.curtime #timestamp:before,
+#post-body .misc-pub-revisions:before,
+span.wp-media-buttons-icon:before {
+  color: currentColor;
+}
+
+/* Link button - appears as text link, no border or background */
+/* Matches Gutenberg's .is-link button variant */
+.wp-core-ui .button-link,
+.wp-core-ui .button.button-link {
+  color: var(--wp-admin-theme-color);
+}
+.wp-core-ui .button-link:hover, .wp-core-ui .button-link:active,
+.wp-core-ui .button.button-link:hover,
+.wp-core-ui .button.button-link:active {
+  color: var(--wp-admin-theme-color-darker-20);
+}
+.wp-core-ui .button-link:focus,
+.wp-core-ui .button.button-link:focus {
+  color: var(--wp-admin-theme-color);
+  border-radius: 2px;
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+  outline: 1px solid transparent;
+}
+.wp-core-ui .button-link:disabled, .wp-core-ui .button-link[aria-disabled=true],
+.wp-core-ui .button.button-link:disabled,
+.wp-core-ui .button.button-link[aria-disabled=true] {
+  color: #949494;
+}
+
+.media-modal .delete-attachment,
+.media-modal .trash-attachment,
+.media-modal .untrash-attachment,
+.wp-core-ui .button-link.button-link-delete {
+  color: #cc1818;
+}
+
+.media-modal .delete-attachment:hover,
+.media-modal .trash-attachment:hover,
+.media-modal .untrash-attachment:hover,
+.media-modal .delete-attachment:focus,
+.media-modal .trash-attachment:focus,
+.media-modal .untrash-attachment:focus,
+.wp-core-ui .button-link.button-link-delete:hover,
+.wp-core-ui .button-link.button-link-delete:focus {
+  color: rgb(62.1052631579%, 7.306501548%, 7.306501548%);
+}
+
+/* Forms */
+input[type=checkbox]:checked {
+  background: var(--wp-admin-theme-color);
+  border-color: var(--wp-admin-theme-color);
+}
+
+input[type=radio]:checked {
+  background: var(--wp-admin-theme-color);
+  border-color: var(--wp-admin-theme-color);
+}
+
+.wp-core-ui input[type=reset]:hover,
+.wp-core-ui input[type=reset]:active {
+  color: #2336b2;
+}
+
+input[type=text]:focus,
+input[type=password]:focus,
+input[type=color]:focus,
+input[type=date]:focus,
+input[type=datetime]:focus,
+input[type=datetime-local]:focus,
+input[type=email]:focus,
+input[type=month]:focus,
+input[type=number]:focus,
+input[type=search]:focus,
+input[type=tel]:focus,
+input[type=time]:focus,
+input[type=url]:focus,
+input[type=week]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--wp-admin-theme-color);
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+}
+
+input[type=checkbox]:focus,
+input[type=radio]:focus {
+  border-color: #1e1e1e;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--wp-admin-theme-color);
+  outline: 2px solid transparent;
+}
+
+.wp-core-ui select:focus {
+  border-color: var(--wp-admin-theme-color);
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+}
+
+.wp-tags-autocomplete .ui-state-focus,
+.wp-tags-autocomplete [aria-selected=true] {
+  background-color: var(--wp-admin-theme-color);
+}
+
+#pass1:focus,
+#pass1-text:focus {
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+}
+
+.mailserver-pass-wrap .button.wp-hide-pw:focus {
+  border-color: var(--wp-admin-theme-color);
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+}
+
+/* Core UI */
+.wp-core-ui {
+  /* Default button - theme color border and text (matches secondary) */
+  /* Exclude .button-link without increasing specificity. */
+}
+.wp-core-ui .button:where(:not(.button-link)) {
+  background: transparent;
+  border: 1px solid var(--wp-admin-theme-color);
+  border-radius: 2px;
+  color: var(--wp-admin-theme-color);
+}
+.wp-core-ui .button:where(:not(.button-link)):hover {
+  background: rgba(var(--wp-admin-theme-color--rgb), 0.04);
+  border-color: var(--wp-admin-theme-color-darker-20);
+  color: var(--wp-admin-theme-color-darker-20);
+}
+.wp-core-ui .button:where(:not(.button-link)):focus {
+  background: transparent;
+  border-color: var(--wp-admin-theme-color);
+  color: var(--wp-admin-theme-color);
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+  outline: 1px solid transparent;
+}
+.wp-core-ui .button:where(:not(.button-link)):active {
+  background: rgba(var(--wp-admin-theme-color--rgb), 0.08);
+  border-color: var(--wp-admin-theme-color-darker-20);
+  color: var(--wp-admin-theme-color-darker-20);
+  box-shadow: none;
+}
+.wp-core-ui .button:where(:not(.button-link)):disabled, .wp-core-ui .button:where(:not(.button-link)).disabled {
+  background: transparent;
+  border-color: #dddddd;
+  color: #949494;
+  cursor: not-allowed;
+}
+.wp-core-ui {
+  /* Secondary button - same as default */
+}
+.wp-core-ui .button-secondary {
+  background: transparent;
+  border: 1px solid var(--wp-admin-theme-color);
+  border-radius: 2px;
+  color: var(--wp-admin-theme-color);
+}
+.wp-core-ui .button-secondary:hover {
+  background: rgba(var(--wp-admin-theme-color--rgb), 0.04);
+  border-color: var(--wp-admin-theme-color-darker-20);
+  color: var(--wp-admin-theme-color-darker-20);
+}
+.wp-core-ui .button-secondary:focus {
+  background: transparent;
+  border-color: var(--wp-admin-theme-color);
+  color: var(--wp-admin-theme-color);
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+  outline: 1px solid transparent;
+}
+.wp-core-ui .button-secondary:active {
+  background: rgba(var(--wp-admin-theme-color--rgb), 0.08);
+  border-color: var(--wp-admin-theme-color-darker-20);
+  color: var(--wp-admin-theme-color-darker-20);
+  box-shadow: none;
+}
+.wp-core-ui .button-secondary:disabled, .wp-core-ui .button-secondary.disabled {
+  background: transparent;
+  border-color: #dddddd;
+  color: #949494;
+  cursor: not-allowed;
+}
+.wp-core-ui {
+  /* Primary button - theme color background */
+}
+.wp-core-ui .button-primary {
+  background: var(--wp-admin-theme-color);
+  border-color: transparent;
+  border-radius: 2px;
+  color: #fff;
+}
+.wp-core-ui .button-primary:hover {
+  background: var(--wp-admin-theme-color-darker-10);
+  border-color: transparent;
+  color: #fff;
+}
+.wp-core-ui .button-primary:focus {
+  background: var(--wp-admin-theme-color);
+  border-color: transparent;
+  color: #fff;
+  /* Gutenberg-style focus ring: outer theme color + inset white for contrast */
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color), inset 0 0 0 1px #ffffff;
+  /* Visible in Windows High Contrast mode */
+  outline: 1px solid transparent;
+}
+.wp-core-ui .button-primary:active {
+  background: var(--wp-admin-theme-color-darker-20);
+  border-color: transparent;
+  color: #fff;
+}
+.wp-core-ui .button-primary:disabled, .wp-core-ui .button-primary.disabled {
+  background: #f0f0f0;
+  border-color: transparent;
+  color: #949494;
+  cursor: not-allowed;
+}
+.wp-core-ui .button-primary.active, .wp-core-ui .button-primary.active:focus, .wp-core-ui .button-primary.active:hover {
+  background: var(--wp-admin-theme-color-darker-10);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: none;
+}
+.wp-core-ui .button-group > .button.active {
+  border-color: var(--wp-admin-theme-color);
+  background: rgba(var(--wp-admin-theme-color--rgb), 0.08);
+}
+.wp-core-ui .wp-ui-primary {
+  color: #fff;
+  background-color: #000;
+}
+.wp-core-ui .wp-ui-text-primary {
+  color: #000;
+}
+.wp-core-ui .wp-ui-highlight {
+  color: #000;
+  background-color: #eb943a;
+}
+.wp-core-ui .wp-ui-text-highlight {
+  color: #eb943a;
+}
+.wp-core-ui .wp-ui-notification {
+  color: #fff;
+  background-color: #cf4f4f;
+}
+.wp-core-ui .wp-ui-text-notification {
+  color: #cf4f4f;
+}
+.wp-core-ui .wp-ui-text-icon {
+  color: #baa4e5;
+}
+
+/* List tables */
+.wrap .page-title-action {
+  background: transparent;
+  border: 1px solid var(--wp-admin-theme-color);
+  border-radius: 2px;
+  color: var(--wp-admin-theme-color);
+}
+
+.wrap .page-title-action:hover {
+  background: rgba(var(--wp-admin-theme-color--rgb), 0.04);
+  border-color: var(--wp-admin-theme-color-darker-20);
+  color: var(--wp-admin-theme-color-darker-20);
+}
+
+.wrap .page-title-action:focus {
+  background: transparent;
+  border-color: var(--wp-admin-theme-color);
+  color: var(--wp-admin-theme-color);
+  box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wp-admin-theme-color);
+  outline: 1px solid transparent;
+}
+
+.wrap .page-title-action:active {
+  background: rgba(var(--wp-admin-theme-color--rgb), 0.08);
+  border-color: var(--wp-admin-theme-color-darker-20);
+  color: var(--wp-admin-theme-color-darker-20);
+  box-shadow: none;
+}
+
+.view-switch a.current:before {
+  color: #000;
+}
+
+.view-switch a:hover:before {
+  color: #cf4f4f;
+}
+
+/* Admin Menu */
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+  background: #000;
+}
+
+#adminmenu a {
+  color: #fff;
+}
+
+#adminmenu div.wp-menu-image:before {
+  color: #baa4e5;
+}
+
+#adminmenu a:hover,
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus {
+  color: #000;
+  background-color: #eb943a;
+}
+
+#adminmenu li.menu-top:hover div.wp-menu-image:before,
+#adminmenu li.opensub > a.menu-top div.wp-menu-image:before {
+  color: #000;
+}
+
+/* Active tabs use a bottom border color that matches the page background color. */
+.about-wrap .nav-tab-active,
+.nav-tab-active,
+.nav-tab-active:hover {
+  background-color: #f0f0f0;
+  border-bottom-color: #f0f0f0;
+}
+
+/* Admin Menu: submenu */
+#adminmenu .wp-submenu,
+#adminmenu .wp-has-current-submenu .wp-submenu,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu {
+  background: #111;
+}
+
+#adminmenu li.wp-has-submenu.wp-not-current-submenu.opensub:hover:after,
+#adminmenu li.wp-has-submenu.wp-not-current-submenu:focus-within:after {
+  border-right-color: #111;
+}
+
+#adminmenu .wp-submenu .wp-submenu-head {
+  color: #baa4e5;
+}
+
+#adminmenu .wp-submenu a,
+#adminmenu .wp-has-current-submenu .wp-submenu a,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu a,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu a {
+  color: #baa4e5;
+}
+#adminmenu .wp-submenu a:focus, #adminmenu .wp-submenu a:hover,
+#adminmenu .wp-has-current-submenu .wp-submenu a:focus,
+#adminmenu .wp-has-current-submenu .wp-submenu a:hover,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu a:focus,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu a:hover,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu a:focus,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu a:hover {
+  color: #eb943a;
+}
+
+/* Admin Menu: current */
+#adminmenu .wp-submenu li.current a,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu li.current a,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu li.current a {
+  color: #fff;
+}
+#adminmenu .wp-submenu li.current a:hover, #adminmenu .wp-submenu li.current a:focus,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu li.current a:hover,
+#adminmenu a.wp-has-current-submenu:focus + .wp-submenu li.current a:focus,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu li.current a:hover,
+#adminmenu .wp-has-current-submenu.opensub .wp-submenu li.current a:focus {
+  color: #eb943a;
+}
+
+ul#adminmenu a.wp-has-current-submenu:after,
+ul#adminmenu > li.current > a.current:after {
+  border-right-color: #f0f0f0;
+}
+
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu li.wp-has-current-submenu .wp-submenu .wp-submenu-head,
+.folded #adminmenu li.current.menu-top {
+  color: #000;
+  background: #eb943a;
+}
+
+#adminmenu li.wp-has-current-submenu div.wp-menu-image:before,
+#adminmenu a.current:hover div.wp-menu-image:before,
+#adminmenu li.current div.wp-menu-image:before,
+#adminmenu li.wp-has-current-submenu a:focus div.wp-menu-image:before,
+#adminmenu li.wp-has-current-submenu.opensub div.wp-menu-image:before,
+#adminmenu li:hover div.wp-menu-image:before,
+#adminmenu li a:focus div.wp-menu-image:before,
+#adminmenu li.opensub div.wp-menu-image:before {
+  color: #000;
+}
+
+/* Admin Menu: bubble */
+#adminmenu .menu-counter,
+#adminmenu .awaiting-mod,
+#adminmenu .update-plugins {
+  color: #fff;
+  background: #cf4f4f;
+}
+
+#adminmenu li.current a .awaiting-mod,
+#adminmenu li a.wp-has-current-submenu .update-plugins,
+#adminmenu li:hover a .awaiting-mod,
+#adminmenu li.menu-top:hover > a .update-plugins {
+  color: #fff;
+  background: #111;
+}
+
+/* Admin Menu: collapse button */
+#collapse-button {
+  color: #baa4e5;
+}
+
+#collapse-button:hover,
+#collapse-button:focus {
+  color: #000;
+  background: #eb943a;
+}
+
+/* Admin Bar */
+#wpadminbar {
+  color: #fff;
+  background: #000;
+}
+
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label,
+#wpadminbar > #wp-toolbar span.noticon {
+  color: #fff;
+}
+
+#wpadminbar .ab-icon,
+#wpadminbar .ab-icon:before,
+#wpadminbar .ab-item:before,
+#wpadminbar .ab-item:after {
+  color: #baa4e5;
+}
+
+#wpadminbar:not(.mobile) .ab-top-menu > li:hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > li > .ab-item:focus,
+#wpadminbar.nojq .quicklinks .ab-top-menu > li > .ab-item:focus,
+#wpadminbar.nojs .ab-top-menu > li.menupop:hover > .ab-item,
+#wpadminbar .ab-top-menu > li.menupop.hover > .ab-item {
+  color: #eb943a;
+  background: #111;
+}
+
+#wpadminbar:not(.mobile) > #wp-toolbar li:hover span.ab-label,
+#wpadminbar:not(.mobile) > #wp-toolbar li.hover span.ab-label,
+#wpadminbar:not(.mobile) > #wp-toolbar a:focus span.ab-label {
+  color: #eb943a;
+}
+
+#wpadminbar:not(.mobile) li:hover .ab-icon:before,
+#wpadminbar:not(.mobile) li:hover .ab-item:before,
+#wpadminbar:not(.mobile) li:hover .ab-item:after,
+#wpadminbar:not(.mobile) li:hover #adminbarsearch:before {
+  color: #eb943a;
+}
+
+/* Admin Bar: submenu */
+#wpadminbar .menupop .ab-sub-wrapper {
+  background: #111;
+}
+
+#wpadminbar .quicklinks .menupop ul.ab-sub-secondary,
+#wpadminbar .quicklinks .menupop ul.ab-sub-secondary .ab-submenu {
+  background: rgb(7%, 7%, 7%);
+}
+
+#wpadminbar .ab-submenu .ab-item,
+#wpadminbar .quicklinks .menupop ul li a,
+#wpadminbar .quicklinks .menupop.hover ul li a,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a {
+  color: #baa4e5;
+}
+
+#wpadminbar .quicklinks li .blavatar,
+#wpadminbar .menupop .menupop > .ab-item:before {
+  color: #baa4e5;
+}
+
+#wpadminbar .quicklinks .menupop ul li a:hover,
+#wpadminbar .quicklinks .menupop ul li a:focus,
+#wpadminbar .quicklinks .menupop ul li a:hover strong,
+#wpadminbar .quicklinks .menupop ul li a:focus strong,
+#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a,
+#wpadminbar .quicklinks .menupop.hover ul li a:hover,
+#wpadminbar .quicklinks .menupop.hover ul li a:focus,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a:hover,
+#wpadminbar.nojs .quicklinks .menupop:hover ul li a:focus,
+#wpadminbar li:hover .ab-icon:before,
+#wpadminbar li:hover .ab-item:before,
+#wpadminbar li a:focus .ab-icon:before,
+#wpadminbar li .ab-item:focus:before,
+#wpadminbar li .ab-item:focus .ab-icon:before,
+#wpadminbar li.hover .ab-icon:before,
+#wpadminbar li.hover .ab-item:before,
+#wpadminbar li:hover #adminbarsearch:before,
+#wpadminbar li #adminbarsearch.adminbar-focused:before {
+  color: #eb943a;
+}
+
+#wpadminbar .quicklinks li a:hover .blavatar,
+#wpadminbar .quicklinks li a:focus .blavatar,
+#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a .blavatar,
+#wpadminbar .menupop .menupop > .ab-item:hover:before,
+#wpadminbar.mobile .quicklinks .hover .ab-icon:before,
+#wpadminbar.mobile .quicklinks .hover .ab-item:before {
+  color: #eb943a;
+}
+
+#wpadminbar.mobile .quicklinks .ab-icon:before,
+#wpadminbar.mobile .quicklinks .ab-item:before {
+  color: #baa4e5;
+}
+
+/* Admin Bar: search */
+#wpadminbar #adminbarsearch:before {
+  color: #baa4e5;
+}
+
+#wpadminbar > #wp-toolbar > #wp-admin-bar-top-secondary > #wp-admin-bar-search #adminbarsearch input.adminbar-input:focus {
+  color: #fff;
+  background: rgb(7%, 7%, 7%);
+}
+
+/* Admin Bar: recovery mode */
+#wpadminbar #wp-admin-bar-recovery-mode {
+  color: #fff;
+  background-color: #cf4f4f;
+}
+
+#wpadminbar #wp-admin-bar-recovery-mode .ab-item,
+#wpadminbar #wp-admin-bar-recovery-mode a.ab-item {
+  color: #fff;
+}
+
+#wpadminbar .ab-top-menu > #wp-admin-bar-recovery-mode.hover > .ab-item,
+#wpadminbar.nojq .quicklinks .ab-top-menu > #wp-admin-bar-recovery-mode > .ab-item:focus,
+#wpadminbar:not(.mobile) .ab-top-menu > #wp-admin-bar-recovery-mode:hover > .ab-item,
+#wpadminbar:not(.mobile) .ab-top-menu > #wp-admin-bar-recovery-mode > .ab-item:focus {
+  color: #fff;
+  background-color: rgb(73.0588235294%, 27.8823529412%, 27.8823529412%);
+}
+
+/* Admin Bar: my account */
+#wpadminbar .quicklinks li#wp-admin-bar-my-account.with-avatar > a img {
+  border-color: rgb(7%, 7%, 7%);
+  background-color: rgb(7%, 7%, 7%);
+}
+
+#wpadminbar #wp-admin-bar-user-info .display-name {
+  color: #fff;
+}
+
+#wpadminbar #wp-admin-bar-user-info a:hover .display-name {
+  color: #eb943a;
+}
+
+#wpadminbar #wp-admin-bar-user-info .username {
+  color: #baa4e5;
+}
+
+/* Pointers */
+.wp-pointer .wp-pointer-content h3 {
+  background-color: #eb943a;
+  border-color: rgb(91.2352037589%, 53.1083401102%, 13.6667570254%);
+}
+
+.wp-pointer .wp-pointer-content h3:before {
+  color: #eb943a;
+}
+
+.wp-pointer.wp-pointer-top .wp-pointer-arrow,
+.wp-pointer.wp-pointer-top .wp-pointer-arrow-inner,
+.wp-pointer.wp-pointer-undefined .wp-pointer-arrow,
+.wp-pointer.wp-pointer-undefined .wp-pointer-arrow-inner {
+  border-bottom-color: #eb943a;
+}
+
+/* Media */
+.media-item .bar,
+.media-progress-bar div {
+  background-color: #eb943a;
+}
+
+.details.attachment {
+  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 7px #eb943a;
+}
+
+.attachment.details .check {
+  background-color: #eb943a;
+  box-shadow: 0 0 0 1px #fff, 0 0 0 2px #eb943a;
+}
+
+.media-selection .attachment.selection.details .thumbnail {
+  box-shadow: 0 0 0 1px #fff, 0 0 0 3px #eb943a;
+}
+
+/* Themes */
+.theme-browser .theme.active .theme-name,
+.theme-browser .theme.add-new-theme a:hover:after,
+.theme-browser .theme.add-new-theme a:focus:after {
+  background: #eb943a;
+}
+
+.theme-browser .theme.add-new-theme a:hover span:after,
+.theme-browser .theme.add-new-theme a:focus span:after {
+  color: #eb943a;
+}
+
+.theme-section.current,
+.theme-filter.current {
+  border-bottom-color: #000;
+}
+
+body.more-filters-opened .more-filters {
+  color: #fff;
+  background-color: #000;
+}
+
+body.more-filters-opened .more-filters:before {
+  color: #fff;
+}
+
+body.more-filters-opened .more-filters:hover,
+body.more-filters-opened .more-filters:focus {
+  background-color: #eb943a;
+  color: #000;
+}
+
+body.more-filters-opened .more-filters:hover:before,
+body.more-filters-opened .more-filters:focus:before {
+  color: #000;
+}
+
+/* Widgets */
+.widgets-chooser li.widgets-chooser-selected {
+  background-color: #eb943a;
+  color: #000;
+}
+
+.widgets-chooser li.widgets-chooser-selected:before,
+.widgets-chooser li.widgets-chooser-selected:focus:before {
+  color: #000;
+}
+
+/* Nav Menus */
+.nav-menus-php .item-edit:focus:before {
+  box-shadow: 0 0 0 1px rgb(94.0001807174%, 67.9009668383%, 40.9017800669%), 0 0 2px 1px #eb943a;
+}
+
+/* Responsive Component */
+div#wp-responsive-toggle a:before {
+  color: #baa4e5;
+}
+
+.wp-responsive-open div#wp-responsive-toggle a {
+  border-color: transparent;
+  background: #eb943a;
+}
+
+.wp-responsive-open #wpadminbar #wp-admin-bar-menu-toggle a {
+  background: #111;
+}
+
+.wp-responsive-open #wpadminbar #wp-admin-bar-menu-toggle .ab-icon:before {
+  color: #baa4e5;
+}
+
+/* TinyMCE */
+.mce-container.mce-menu .mce-menu-item:hover,
+.mce-container.mce-menu .mce-menu-item.mce-selected,
+.mce-container.mce-menu .mce-menu-item:focus,
+.mce-container.mce-menu .mce-menu-item-normal.mce-active,
+.mce-container.mce-menu .mce-menu-item-preview.mce-active {
+  background: #eb943a;
+}
+
+/* Customizer */
+.wp-core-ui #customize-controls .control-section:hover > .accordion-section-title,
+.wp-core-ui #customize-controls .control-section .accordion-section-title:hover,
+.wp-core-ui #customize-controls .control-section.open .accordion-section-title,
+.wp-core-ui #customize-controls .control-section .accordion-section-title:focus {
+  color: #3b4fd8;
+  border-left-color: #eb943a;
+}
+.wp-core-ui .customize-controls-close:focus,
+.wp-core-ui .customize-controls-close:hover,
+.wp-core-ui .customize-controls-preview-toggle:focus,
+.wp-core-ui .customize-controls-preview-toggle:hover {
+  color: #3b4fd8;
+  border-top-color: #eb943a;
+}
+.wp-core-ui .customize-panel-back:hover,
+.wp-core-ui .customize-panel-back:focus,
+.wp-core-ui .customize-section-back:hover,
+.wp-core-ui .customize-section-back:focus {
+  color: #3b4fd8;
+  border-left-color: #eb943a;
+}
+.wp-core-ui .customize-screen-options-toggle:hover,
+.wp-core-ui .customize-screen-options-toggle:active,
+.wp-core-ui .customize-screen-options-toggle:focus,
+.wp-core-ui .active-menu-screen-options .customize-screen-options-toggle,
+.wp-core-ui #customize-controls .customize-info.open.active-menu-screen-options .customize-help-toggle:hover,
+.wp-core-ui #customize-controls .customize-info.open.active-menu-screen-options .customize-help-toggle:active,
+.wp-core-ui #customize-controls .customize-info.open.active-menu-screen-options .customize-help-toggle:focus {
+  color: #3b4fd8;
+}
+.wp-core-ui .customize-screen-options-toggle:focus:before,
+.wp-core-ui #customize-controls .customize-info .customize-help-toggle:focus:before, .wp-core-ui.wp-customizer button:focus .toggle-indicator:before,
+.wp-core-ui .menu-item-bar .item-delete:focus:before,
+.wp-core-ui #available-menu-items .item-add:focus:before,
+.wp-core-ui #customize-save-button-wrapper .save:focus,
+.wp-core-ui #publish-settings:focus {
+  box-shadow: 0 0 0 1px rgb(94.0001807174%, 67.9009668383%, 40.9017800669%), 0 0 2px 1px #eb943a;
+}
+.wp-core-ui #customize-controls .customize-info.open .customize-help-toggle,
+.wp-core-ui #customize-controls .customize-info .customize-help-toggle:focus,
+.wp-core-ui #customize-controls .customize-info .customize-help-toggle:hover {
+  color: #3b4fd8;
+}
+.wp-core-ui .control-panel-themes .customize-themes-section-title:focus,
+.wp-core-ui .control-panel-themes .customize-themes-section-title:hover {
+  border-left-color: #eb943a;
+  color: #3b4fd8;
+}
+.wp-core-ui .control-panel-themes .theme-section .customize-themes-section-title.selected:after {
+  background: #eb943a;
+}
+.wp-core-ui .control-panel-themes .customize-themes-section-title.selected {
+  color: #3b4fd8;
+}
+.wp-core-ui #customize-theme-controls .control-section:hover > .accordion-section-title:after,
+.wp-core-ui #customize-theme-controls .control-section .accordion-section-title:hover:after,
+.wp-core-ui #customize-theme-controls .control-section.open .accordion-section-title:after,
+.wp-core-ui #customize-theme-controls .control-section .accordion-section-title:focus:after,
+.wp-core-ui #customize-outer-theme-controls .control-section:hover > .accordion-section-title:after,
+.wp-core-ui #customize-outer-theme-controls .control-section .accordion-section-title:hover:after,
+.wp-core-ui #customize-outer-theme-controls .control-section.open .accordion-section-title:after,
+.wp-core-ui #customize-outer-theme-controls .control-section .accordion-section-title:focus:after {
+  color: #3b4fd8;
+}
+.wp-core-ui .customize-control .attachment-media-view .button-add-media:focus {
+  background-color: #fbfbfc;
+  border-color: #eb943a;
+  border-style: solid;
+  box-shadow: 0 0 0 1px #eb943a;
+  outline: 2px solid transparent;
+}
+.wp-core-ui .wp-full-overlay-footer .devices button:focus,
+.wp-core-ui .wp-full-overlay-footer .devices button.active:hover {
+  border-bottom-color: #eb943a;
+}
+.wp-core-ui .wp-full-overlay-footer .devices button:hover:before,
+.wp-core-ui .wp-full-overlay-footer .devices button:focus:before {
+  color: #eb943a;
+}
+.wp-core-ui .wp-full-overlay .collapse-sidebar:hover,
+.wp-core-ui .wp-full-overlay .collapse-sidebar:focus {
+  color: #eb943a;
+}
+.wp-core-ui .wp-full-overlay .collapse-sidebar:hover .collapse-sidebar-arrow,
+.wp-core-ui .wp-full-overlay .collapse-sidebar:focus .collapse-sidebar-arrow {
+  box-shadow: 0 0 0 1px rgb(94.0001807174%, 67.9009668383%, 40.9017800669%), 0 0 2px 1px #eb943a;
+}
+.wp-core-ui.wp-customizer .theme-overlay .theme-header .close:focus, .wp-core-ui.wp-customizer .theme-overlay .theme-header .close:hover, .wp-core-ui.wp-customizer .theme-overlay .theme-header .right:focus, .wp-core-ui.wp-customizer .theme-overlay .theme-header .right:hover, .wp-core-ui.wp-customizer .theme-overlay .theme-header .left:focus, .wp-core-ui.wp-customizer .theme-overlay .theme-header .left:hover {
+  border-bottom-color: #eb943a;
+  color: #3b4fd8;
+}
+
+/* ----------------------------------------------- Part 2: LCARS additions */
+@font-face {
+  font-family: "Antonio";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("../fonts/Antonio-Variable.woff2") format("woff2");
+}
+#wpadminbar .ab-item,
+#wpadminbar .ab-label,
+#wpadminbar .ab-empty-item {
+  font-family: Antonio, "Arial Narrow", "Avenir Next Condensed", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#wpadminbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 6px;
+  pointer-events: none;
+  background: linear-gradient(to right, #eb943a 0 38%, #000 38% calc(38% + 4px), #ea9c72 calc(38% + 4px) 44%, #000 44% calc(44% + 4px), #baa4e5 calc(44% + 4px) 70%, #000 70% calc(70% + 4px), #8899ff calc(70% + 4px) 94%, #000 94% calc(94% + 4px), #cf4f4f calc(94% + 4px) 100%);
+}
+
+/* Theme color of the block editor components and core buttons. */
+body.admin-color-lcars {
+  --wp-admin-theme-color: #a85a0f;
+  --wp-admin-theme-color--rgb: 168, 90, 15;
+  --wp-admin-theme-color-darker-10: #914d0d;
+  --wp-admin-theme-color-darker-10--rgb: 145, 77, 13;
+  --wp-admin-theme-color-darker-20: #79410b;
+  --wp-admin-theme-color-darker-20--rgb: 121, 65, 11;
+  --wp-admin-border-width-focus: 2px;
+}
+
+/* Font for menu, toolbar and headings. */
+#adminmenu,
+#adminmenu .wp-menu-name,
+#adminmenu .wp-submenu a,
+#collapse-button,
+.wrap h1,
+.wrap h2:not(.nav-tab-wrapper):not(.screen-reader-text) {
+  font-family: Antonio, "Arial Narrow", "Avenir Next Condensed", sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+#adminmenu .wp-menu-name {
+  font-size: 15px;
+}
+
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu .wp-submenu li.current a {
+  font-weight: 500;
+}
+
+/* Section headings slightly larger; the large heading of the welcome panel stays as it is. */
+.wrap h2:not(.nav-tab-wrapper):not(.screen-reader-text):not(.welcome-panel h2) {
+  font-size: 1.35em;
+}
+
+/*
+ * LCARS elbow: a stripe along the left edge of the menu column merges at the
+ * top with a curve into the bar below the toolbar.
+ * Only when the menu column is visible (not on narrow screens).
+ */
+@media screen and (min-width: 783px) {
+  #adminmenuback {
+    top: 32px;
+    border-top-left-radius: 26px;
+    box-shadow: inset 6px 6px 0 #eb943a;
+  }
+  #adminmenuwrap,
+  #adminmenu {
+    background: transparent;
+  }
+  #adminmenuwrap {
+    padding-top: 6px;
+  }
+}
+/* Active and hovered menu item as a pill with a round cap on the right. */
+#adminmenu li.menu-top > a.menu-top {
+  border-radius: 0 999px 999px 0;
+  margin-right: 6px;
+}
+
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu::after,
+#adminmenu li.current a.menu-top::after,
+#adminmenu li.opensub > a.menu-top::after {
+  display: none;
+}
+
+#adminmenu li.wp-has-current-submenu .wp-submenu {
+  box-shadow: inset 6px 0 0 #baa4e5;
+}
+
+/* Start next to the menu column; the menu column draws the curve on the left. */
+@media screen and (min-width: 783px) {
+  #wpadminbar::after {
+    left: 160px;
+  }
+  /* Corner outside the curve in black instead of the page background. */
+  #wpadminbar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle at 100% 100%, transparent 25.5px, #000 26px);
+    pointer-events: none;
+  }
+  .folded #wpadminbar::after {
+    left: 36px;
+  }
+}
+@media screen and (max-width: 960px) and (min-width: 783px) {
+  .auto-fold #wpadminbar::after {
+    left: 36px;
+  }
+}
+/* Buttons as pills; primary buttons in LCARS orange with black text for good contrast. */
+.wp-core-ui .button,
+.wp-core-ui .button-primary,
+.wp-core-ui .button-secondary,
+.components-button.is-primary,
+.components-button.is-secondary,
+.components-button.is-tertiary {
+  border-radius: 999px;
+}
+
+.wp-core-ui .button-primary,
+.components-button.is-primary:not(:disabled):not([aria-disabled=true]) {
+  background: #eb943a;
+  border-color: #eb943a;
+  color: #000;
+}
+
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus,
+.wp-core-ui .button-primary:active,
+.components-button.is-primary:not(:disabled):not([aria-disabled=true]):hover,
+.components-button.is-primary:not(:disabled):not([aria-disabled=true]):focus,
+.components-button.is-primary:not(:disabled):not([aria-disabled=true]):active {
+  background: #efa85f;
+  border-color: #efa85f;
+  color: #000;
+}
+
+/*
+ * Notices in the LCARS button format: rounded on both sides with a broad
+ * colored cap on the left. The cap keeps the color of the notice type.
+ */
+.notice,
+div.updated,
+div.error {
+  border-left-width: 1.25rem;
+  /* Horizontal radius = cap width, so the inner edge of the cap stays straight. */
+  border-radius: 1.25rem/50%;
+  padding-left: 0.75rem;
+  padding-right: 1.25rem;
+  box-shadow: none;
+}
+
+.notice.is-dismissible {
+  padding-right: 3rem;
+}
+
+.notice-dismiss {
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+}
+
+/* Small notices inside tables and boxes (e.g. update rows in the plugin list). */
+.notice.inline,
+.notice-alt {
+  border-radius: 1.25rem/50%;
+}

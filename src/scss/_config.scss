@@ -1,0 +1,26 @@
+/**
+ * Configuration of the WordPress core color scheme sources for “LCARS”.
+ *
+ * Must be loaded before wp-core/admin or wp-core/admin-bar.
+ */
+
+@use "lcars";
+
+@use "wp-core/variables" with (
+	$scheme-name: "lcars",
+	$base-color: lcars.$black,
+	$icon-color: lcars.$violet,
+	$highlight-color: lcars.$orange,
+	$notification-color: lcars.$red,
+	$menu-highlight-text: lcars.$black,
+	$menu-highlight-icon: lcars.$black,
+	$menu-submenu-text: lcars.$violet,
+	$menu-submenu-focus-text: lcars.$orange,
+	$menu-submenu-background: #111,
+	$menu-bubble-text: #fff,
+	$button-color: lcars.$orange,
+	$form-checked: lcars.$orange,
+	$link: lcars.$link-blue,
+	$link-focus: lcars.$link-blue-focus,
+	$custom-welcome-panel: "false"
+);

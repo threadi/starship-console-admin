@@ -1,0 +1,37 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Starship Console Admin",
+		"description": "Shows the dashboard with the admin color scheme “LCARS” of the latest release.",
+		"author": "threadi",
+		"categories": [ "Admin" ]
+	},
+	"landingPage": "/wp-admin/",
+	"preferredVersions": {
+		"php": "8.4",
+		"wp": "latest"
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://github.com/threadi/starship-console-admin/releases/latest/download/starship-console-admin.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Starship Console Admin"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php'; $user = get_user_by( 'login', 'admin' ); if ( $user ) { update_user_meta( $user->ID, 'admin_color', 'lcars' ); }"
+		}
+	]
+}

@@ -1,0 +1,157 @@
+/**
+ * Starship Console Admin – login page in the LCARS style.
+ */
+
+@font-face {
+	font-family: "Antonio";
+	font-style: normal;
+	font-weight: 100 700;
+	font-display: swap;
+	src: url("../fonts/Antonio-Variable.woff2") format("woff2");
+}
+
+body.login {
+	--lcars-orange: #eb943a;
+	--lcars-violet: #baa4e5;
+	--lcars-bluey: #8899ff;
+	--lcars-red: #cf4f4f;
+	--lcars-butterscotch: #ea9c72;
+	--lcars-text: #d9ccf2;
+	background: #000;
+	color: var(--lcars-text);
+	font-family: Antonio, "Arial Narrow", "Avenir Next Condensed", sans-serif;
+	letter-spacing: 0.02em;
+}
+
+/* Title instead of the WordPress logo: the site name as an LCARS heading. */
+.login h1 a {
+	background: none;
+	width: auto;
+	height: auto;
+	margin: 0 0 0.75rem;
+	padding: 0;
+	text-indent: 0;
+	overflow: visible;
+	font-size: 2.6rem;
+	line-height: 1;
+	font-weight: 500;
+	text-align: right;
+	text-transform: uppercase;
+	color: var(--lcars-orange);
+}
+
+.login h1 a:hover,
+.login h1 a:focus {
+	color: var(--lcars-butterscotch);
+}
+
+/* Form as a panel with elbows at the top left and bottom left. */
+.login form {
+	position: relative;
+	margin-top: 0;
+	padding: 1.75rem 1.25rem 1.5rem 3.25rem;
+	background: #000;
+	border: 0;
+	border-left: 2rem solid var(--lcars-violet);
+	border-top: 0.9rem solid var(--lcars-violet);
+	border-bottom: 0.9rem solid var(--lcars-violet);
+	border-radius: 3rem 0 0 3rem;
+	box-shadow: none;
+}
+
+.login label,
+.login form .forgetmenot label {
+	color: var(--lcars-violet);
+	text-transform: uppercase;
+	font-size: 1rem;
+}
+
+.login form .input,
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+	background: #000;
+	color: var(--lcars-text);
+	border: 2px solid var(--lcars-bluey);
+	border-radius: 0.5rem;
+	font-family: system-ui, sans-serif;
+	letter-spacing: normal;
+}
+
+.login form .input:focus,
+.login input[type="text"]:focus,
+.login input[type="password"]:focus {
+	border-color: var(--lcars-orange);
+	box-shadow: 0 0 0 1px var(--lcars-orange);
+}
+
+.login .button.wp-hide-pw .dashicons {
+	color: var(--lcars-bluey);
+}
+
+.login input[type="checkbox"] {
+	background: #000;
+	border-color: var(--lcars-bluey);
+}
+
+.login input[type="checkbox"]:checked::before {
+	filter: hue-rotate(160deg) saturate(3);
+}
+
+/* Login button as a pill. */
+.wp-core-ui.login .button-primary {
+	float: right;
+	min-height: 2.4rem;
+	padding: 0 1.4rem;
+	background: var(--lcars-orange);
+	border: 0;
+	border-radius: 999px;
+	color: #000;
+	font-family: inherit;
+	font-size: 1.1rem;
+	text-transform: uppercase;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+.wp-core-ui.login .button-primary:hover,
+.wp-core-ui.login .button-primary:focus {
+	background: var(--lcars-butterscotch);
+	color: #000;
+}
+
+/* Links and messages. */
+.login #nav,
+.login #backtoblog {
+	text-transform: uppercase;
+}
+
+.login #nav a,
+.login #backtoblog a,
+.login .privacy-policy-link {
+	color: var(--lcars-bluey);
+}
+
+.login #nav a:hover,
+.login #backtoblog a:hover {
+	color: var(--lcars-orange);
+}
+
+.login .message,
+.login .notice,
+.login .success,
+.login #login_error {
+	background: #000;
+	color: var(--lcars-text);
+	border-left: 0.75rem solid var(--lcars-bluey);
+	border-radius: 1rem 0 0 1rem;
+	box-shadow: none;
+}
+
+.login #login_error {
+	border-left-color: var(--lcars-red);
+}
+
+.login .language-switcher label .dashicons {
+	color: var(--lcars-violet);
+}

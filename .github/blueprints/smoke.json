@@ -1,0 +1,15 @@
+{
+    "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+    "preferredVersions": { "php": "8.4", "wp": "latest" },
+    "login": true,
+    "steps": [
+        {
+            "step": "activatePlugin",
+            "pluginPath": "starship-console-admin/starship-console-admin.php"
+        },
+        {
+            "step": "runPHP",
+            "code": "<?php require_once '/wordpress/wp-load.php'; if ( ! defined( 'STARSHIP_CONSOLE_ADMIN_VERSION' ) ) { throw new Exception( 'plugin constants missing' ); } \\StarshipConsoleAdmin\\Plugin\\Color_Scheme::get_instance()->register(); global $_wp_admin_css_colors; if ( empty( $_wp_admin_css_colors['lcars'] ) ) { throw new Exception( 'color scheme missing' ); } file_put_contents( '/wordpress/wp-content/plugins/starship-console-admin/smoke-result.txt', 'SMOKE_OK' );"
+        }
+    ]
+}

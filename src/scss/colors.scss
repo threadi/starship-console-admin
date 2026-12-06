@@ -1,0 +1,188 @@
+/**
+ * Admin color scheme “LCARS”.
+ *
+ * Part 1 builds the color scheme from the WordPress core sources
+ * (src/scss/wp-core/, taken from WordPress 7.1.5), just like the bundled
+ * schemes do. Part 2 adds LCARS shapes and the font Antonio.
+ */
+
+@use "sass:color";
+@use "config";
+
+/* -------------------------------------------------- Part 1: color scheme */
+
+@use "wp-core/admin";
+@use "lcars" as *;
+
+/* ----------------------------------------------- Part 2: LCARS additions */
+
+@include font-face;
+@include admin-bar;
+
+/* Theme color of the block editor components and core buttons. */
+body.admin-color-lcars {
+	--wp-admin-theme-color: #{$theme-orange};
+	--wp-admin-theme-color--rgb: #{rgb-channels($theme-orange)};
+	--wp-admin-theme-color-darker-10: #{$theme-orange-darker-10};
+	--wp-admin-theme-color-darker-10--rgb: #{rgb-channels($theme-orange-darker-10)};
+	--wp-admin-theme-color-darker-20: #{$theme-orange-darker-20};
+	--wp-admin-theme-color-darker-20--rgb: #{rgb-channels($theme-orange-darker-20)};
+	--wp-admin-border-width-focus: 2px;
+}
+
+/* Font for menu, toolbar and headings. */
+#adminmenu,
+#adminmenu .wp-menu-name,
+#adminmenu .wp-submenu a,
+#collapse-button,
+.wrap h1,
+.wrap h2:not(.nav-tab-wrapper):not(.screen-reader-text) {
+	font-family: $font;
+	font-weight: 500;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+#adminmenu .wp-menu-name {
+	font-size: 15px;
+}
+
+#adminmenu li.current a.menu-top,
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
+#adminmenu .wp-submenu li.current a {
+	font-weight: 500;
+}
+
+/* Section headings slightly larger; the large heading of the welcome panel stays as it is. */
+.wrap h2:not(.nav-tab-wrapper):not(.screen-reader-text):not(.welcome-panel h2) {
+	font-size: 1.35em;
+}
+
+/*
+ * LCARS elbow: a stripe along the left edge of the menu column merges at the
+ * top with a curve into the bar below the toolbar.
+ * Only when the menu column is visible (not on narrow screens).
+ */
+$lcars-stripe: $bar;
+$lcars-bar: $bar;
+
+@media screen and (min-width: 783px) {
+	#adminmenuback {
+		top: 32px; // Bottom edge of the toolbar, so that the curve is visible.
+		border-top-left-radius: 26px;
+		box-shadow: inset $lcars-stripe $lcars-bar 0 $orange;
+	}
+
+	#adminmenuwrap,
+	#adminmenu {
+		background: transparent;
+	}
+
+	#adminmenuwrap {
+		padding-top: $lcars-bar;
+	}
+}
+
+/* Active and hovered menu item as a pill with a round cap on the right. */
+#adminmenu li.menu-top > a.menu-top {
+	border-radius: 0 999px 999px 0;
+	margin-right: 6px;
+}
+
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu::after,
+#adminmenu li.current a.menu-top::after,
+#adminmenu li.opensub > a.menu-top::after {
+	display: none;
+}
+
+#adminmenu li.wp-has-current-submenu .wp-submenu {
+	box-shadow: inset 6px 0 0 $violet;
+}
+
+/* Start next to the menu column; the menu column draws the curve on the left. */
+@media screen and (min-width: 783px) {
+	#wpadminbar::after {
+		left: 160px;
+	}
+
+	/* Corner outside the curve in black instead of the page background. */
+	#wpadminbar::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 100%;
+		width: 26px;
+		height: 26px;
+		background: radial-gradient(circle at 100% 100%, transparent 25.5px, $black 26px);
+		pointer-events: none;
+	}
+
+	.folded #wpadminbar::after {
+		left: 36px;
+	}
+}
+
+@media screen and (max-width: 960px) and (min-width: 783px) {
+	.auto-fold #wpadminbar::after {
+		left: 36px;
+	}
+}
+
+/* Buttons as pills; primary buttons in LCARS orange with black text for good contrast. */
+.wp-core-ui .button,
+.wp-core-ui .button-primary,
+.wp-core-ui .button-secondary,
+.components-button.is-primary,
+.components-button.is-secondary,
+.components-button.is-tertiary {
+	border-radius: 999px;
+}
+
+.wp-core-ui .button-primary,
+.components-button.is-primary:not(:disabled):not([aria-disabled="true"]) {
+	background: $orange;
+	border-color: $orange;
+	color: $black;
+}
+
+.wp-core-ui .button-primary:hover,
+.wp-core-ui .button-primary:focus,
+.wp-core-ui .button-primary:active,
+.components-button.is-primary:not(:disabled):not([aria-disabled="true"]):hover,
+.components-button.is-primary:not(:disabled):not([aria-disabled="true"]):focus,
+.components-button.is-primary:not(:disabled):not([aria-disabled="true"]):active {
+	background: $orange-light;
+	border-color: $orange-light;
+	color: $black;
+}
+
+/*
+ * Notices in the LCARS button format: rounded on both sides with a broad
+ * colored cap on the left. The cap keeps the color of the notice type.
+ */
+.notice,
+div.updated,
+div.error {
+	border-left-width: 1.25rem;
+	/* Horizontal radius = cap width, so the inner edge of the cap stays straight. */
+	border-radius: 1.25rem / 50%;
+	padding-left: 0.75rem;
+	padding-right: 1.25rem;
+	box-shadow: none;
+}
+
+.notice.is-dismissible {
+	padding-right: 3rem;
+}
+
+.notice-dismiss {
+	top: 50%;
+	right: 0.5rem;
+	transform: translateY(-50%);
+}
+
+/* Small notices inside tables and boxes (e.g. update rows in the plugin list). */
+.notice.inline,
+.notice-alt {
+	border-radius: 1.25rem / 50%;
+}

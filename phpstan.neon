@@ -1,0 +1,9 @@
+parameters:
+  level: 8
+  reportUnmatchedIgnoredErrors: false
+  paths:
+    - app
+    - starship-console-admin.php
+    - uninstall.php
+  bootstrapFiles:
+    - tests/phpstan-bootstrap.php

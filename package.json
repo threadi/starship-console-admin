@@ -1,0 +1,19 @@
+{
+  "name": "starship-console-admin",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Admin color scheme and login page in the LCARS style.",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "sass src/scss/colors.scss:assets/css/colors.css src/scss/admin-bar.scss:assets/css/admin-bar.css --no-source-map --style=expanded && sass src/scss/colors.scss:assets/css/colors.min.css src/scss/admin-bar.scss:assets/css/admin-bar.min.css --no-source-map --style=compressed",
+    "watch": "sass --watch src/scss/colors.scss:assets/css/colors.css src/scss/admin-bar.scss:assets/css/admin-bar.css --no-source-map",
+    "extract-admin-bar": "node tools/extract-admin-bar.mjs"
+  },
+  "devDependencies": {
+    "sass": "^1.80.0",
+    "@wp-playground/cli": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
