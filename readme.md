@@ -6,7 +6,7 @@ This repository provides the WordPress plugin _Starship Console Admin_: the admi
 scheme “LCARS”, the LCARS toolbar on the front end and a login page in the LCARS style.
 It is the companion plugin for the theme _Starship Console_, but works without it.
 
-▶️ [Demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/threadi/starship-console-admin/main/.github/blueprints/demo.json) –
+▶️ [Demo in WordPress Playground](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/threadi/starship-console-admin/master/.github/blueprints/demo.json) –
 opens the dashboard with the color scheme “LCARS”, logged in as `admin`.
 The demo installs the latest release from GitHub, so it works as soon as a release exists.
 The Blueprint is in `.github/blueprints/demo.json`.

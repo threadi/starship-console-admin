@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Starship Console Admin
  * Description:       Admin color scheme “LCARS” and a login page in the LCARS style. Companion plugin for the Starship Console theme, but works without it.
- * Requires at least: 7.1
+ * Requires at least: 6.6
  * Requires PHP:      8.2
  * Version:           @@VersionNumber@@
  * Author:            Thomas Zwirner
