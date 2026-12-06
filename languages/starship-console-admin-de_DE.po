@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Starship Console Admin\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 23:55+0000\n"
-"PO-Revision-Date: 2026-12-05 23:56+0000\n"
+"POT-Creation-Date: 2026-12-06 11:42+0000\n"
+"PO-Revision-Date: 2026-12-06 11:42+0000\n"
 "Last-Translator: Thomas Zwirner\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -15,10 +15,22 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: starship-console-admin\n"
 
-#: starship-console-admin.php:45
+#: app/Plugin/Color_Scheme.php:74
 msgctxt "admin color scheme"
 msgid "LCARS"
 msgstr "LCARS"
+
+#: app/Plugin/Sound.php:167
+msgid "Sounds"
+msgstr "Töne"
+
+#: app/Plugin/Sound.php:172
+msgid "Play short signal tones when clicking controls"
+msgstr "Beim Klick auf Bedienelemente kurze Signaltöne abspielen"
+
+#: app/Plugin/Sound.php:174
+msgid "Only with the color scheme “LCARS”."
+msgstr "Nur mit dem Farbschema „LCARS“."
 
 #. Name of the plugin
 #: starship-console-admin.php

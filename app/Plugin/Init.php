@@ -60,6 +60,8 @@ class Init {
 		Color_Scheme::get_instance()->init();
 		Admin_Bar::get_instance()->init();
 		Login::get_instance()->init();
+		Sound::get_instance()->init();
+		Updates::get_instance()->init();
 	}
 
 	/**

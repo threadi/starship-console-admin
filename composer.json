@@ -16,7 +16,12 @@
             "Composer\\Config::disableProcessTimeout",
             "phpunit"
         ],
-        "test-coverage": "php -d pcov.enabled=1 -d pcov.directory=app vendor/bin/phpunit --coverage-filter app --coverage-text",
+        "test-multisite": [
+            "Composer\\Config::disableProcessTimeout",
+            "@putenv WP_MULTISITE=1",
+            "phpunit"
+        ],
+        "test-coverage": "php -d pcov.enabled=1 -d pcov.directory=. vendor/bin/phpunit --coverage-filter app --coverage-filter starship-console-admin.php --coverage-filter uninstall.php --coverage-text",
         "test-install": "bash bin/install-wp-tests.sh wordpress_test root 'debian' 127.0.0.1 latest",
         "test-install-during-build": "bash bin/install-wp-tests.sh wordpress_test root 'debian' 127.0.0.1 latest false true"
     },

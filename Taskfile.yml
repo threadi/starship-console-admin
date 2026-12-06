@@ -19,6 +19,11 @@ tasks:
   test:
     cmds:
       - composer test
+      - composer test-multisite
+
+  test_e2e:
+    cmds:
+      - npm run test:e2e
 
   # creates releases/starship-console-admin_<version>.zip, e.g. with "task build_zip -- 0.4.0".
   # uses bin/build-release.sh like the GitHub Action "Build release zip", so both create the same zip.

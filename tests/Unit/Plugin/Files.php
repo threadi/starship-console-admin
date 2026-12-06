@@ -15,7 +15,7 @@ use StarshipConsoleAdmin\Tests\starshipConsoleAdminTests;
 class Files extends starshipConsoleAdminTests {
 
 	/**
-	 * Return the style files and a text each of them must contain.
+	 * Return the style, script and image files and a text each of them must contain.
 	 *
 	 * @return array<string,array{0: string, 1: string}>
 	 */
@@ -26,6 +26,12 @@ class Files extends starshipConsoleAdminTests {
 			'toolbar'                => array( 'assets/css/admin-bar.css', '#wpadminbar::after' ),
 			'toolbar minified'       => array( 'assets/css/admin-bar.min.css', '#wpadminbar::after' ),
 			'login page'             => array( 'assets/css/login.css', '.login form' ),
+			'flyout menus'           => array( 'assets/css/colors.min.css', '#adminmenu .wp-not-current-submenu .wp-submenu' ),
+			'wp 6.6 active plugins'  => array( 'assets/css/colors.min.css', '.plugins .active td' ),
+			'wp 6.6 check mark'      => array( 'assets/css/colors.min.css', 'input[type=checkbox]:checked::before' ),
+			'toolbar dropdowns'      => array( 'assets/css/admin-bar.min.css', '#wpadminbar .menupop .ab-sub-wrapper' ),
+			'sound script'           => array( 'assets/js/sound.js', 'AudioContext' ),
+			'icon for updates'       => array( 'assets/images/icon.svg', '<svg' ),
 		);
 	}
 

@@ -78,4 +78,80 @@ $bar: 6px;
 		pointer-events: none;
 		@include segmented-bar;
 	}
+
+	/*
+	 * Dropdown menus of the toolbar: black panel with a violet stripe on the left
+	 * and a round corner at the bottom right, entries as pills.
+	 */
+	#wpadminbar .menupop .ab-sub-wrapper,
+	#wpadminbar .quicklinks .menupop ul.ab-sub-secondary,
+	#wpadminbar .quicklinks .menupop ul.ab-sub-secondary .ab-submenu {
+		background: $black;
+	}
+
+	#wpadminbar .menupop .ab-sub-wrapper {
+		border-radius: 0 0 18px 0;
+		box-shadow: inset 6px 0 0 $violet;
+		padding: 4px 0 8px 6px;
+	}
+
+	/* Second group (e.g. the links in the WordPress menu) separated by a line. */
+	#wpadminbar .quicklinks .menupop ul.ab-sub-secondary {
+		border-top: 2px solid $butterscotch;
+		margin: 4px 8px 0 4px;
+	}
+
+	#wpadminbar .quicklinks .menupop ul li a.ab-item,
+	#wpadminbar .quicklinks .menupop ul li div.ab-item {
+		border-radius: 999px;
+		margin: 0 8px 0 4px;
+	}
+
+	#wpadminbar .quicklinks .menupop ul li a:hover,
+	#wpadminbar .quicklinks .menupop ul li a:focus,
+	#wpadminbar .quicklinks .menupop.hover ul li a:hover,
+	#wpadminbar .quicklinks .menupop.hover ul li a:focus,
+	#wpadminbar.nojs .quicklinks .menupop:hover ul li a:hover,
+	#wpadminbar.nojs .quicklinks .menupop:hover ul li a:focus,
+	#wpadminbar .quicklinks .menupop ul li a:hover strong,
+	#wpadminbar .quicklinks .menupop ul li a:focus strong,
+	#wpadminbar .quicklinks .menupop ul li a:hover span,
+	#wpadminbar .quicklinks .menupop ul li a:focus span,
+	#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a,
+	#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a .blavatar,
+	#wpadminbar .quicklinks li a:hover .blavatar,
+	#wpadminbar .quicklinks li a:focus .blavatar,
+	#wpadminbar .menupop .menupop > .ab-item:hover::before,
+	#wpadminbar .quicklinks .menupop ul li a:hover::before,
+	#wpadminbar .quicklinks .menupop ul li a:focus::before {
+		background: $orange;
+		color: $black;
+	}
+
+	/* Nested dropdowns (e.g. “My Sites” in a multisite) get the pill as well. */
+	#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a {
+		border-radius: 999px;
+	}
+
+	/* User menu: name and links in the LCARS font as well. */
+	#wpadminbar #wp-admin-bar-my-account .display-name,
+	#wpadminbar #wp-admin-bar-user-info .display-name,
+	#wpadminbar #wp-admin-bar-user-info .username,
+	#wpadminbar #wp-admin-bar-my-account .ab-submenu .ab-item {
+		font-family: $font;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+	}
+
+	/* The user info shows the avatar next to it: no pill, only the name changes color. */
+	#wpadminbar #wp-admin-bar-user-info a.ab-item:hover,
+	#wpadminbar #wp-admin-bar-user-info a.ab-item:focus {
+		background: transparent;
+	}
+
+	#wpadminbar #wp-admin-bar-user-info a.ab-item:hover span,
+	#wpadminbar #wp-admin-bar-user-info a.ab-item:focus span {
+		background: transparent;
+		color: $orange;
+	}
 }

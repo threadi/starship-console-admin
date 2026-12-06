@@ -35,6 +35,36 @@ class Uninstall extends starshipConsoleAdminTests {
 	}
 
 	/**
+	 * Test if the uninstallation removes the setting of the sounds of all users.
+	 *
+	 * @return void
+	 */
+	public function test_run_removes_sound_setting(): void {
+		$lcars_user = $this->log_in_with_color_scheme( 'lcars' );
+		$ocean_user = $this->log_in_with_color_scheme( 'ocean' );
+		update_user_meta( $lcars_user, \StarshipConsoleAdmin\Plugin\Sound::META_KEY, 'off' );
+		update_user_meta( $ocean_user, \StarshipConsoleAdmin\Plugin\Sound::META_KEY, 'off' );
+
+		\StarshipConsoleAdmin\Plugin\Uninstall::get_instance()->run();
+
+		$this->assertSame( '', get_user_meta( $lcars_user, \StarshipConsoleAdmin\Plugin\Sound::META_KEY, true ) );
+		$this->assertSame( '', get_user_meta( $ocean_user, \StarshipConsoleAdmin\Plugin\Sound::META_KEY, true ) );
+	}
+
+	/**
+	 * Test if the uninstallation removes the cached data of the latest release on GitHub.
+	 *
+	 * @return void
+	 */
+	public function test_run_removes_release_cache(): void {
+		set_site_transient( \StarshipConsoleAdmin\Plugin\Updates::TRANSIENT_NAME, array( 'version' => '1.0.0' ) );
+
+		\StarshipConsoleAdmin\Plugin\Uninstall::get_instance()->run();
+
+		$this->assertFalse( get_site_transient( \StarshipConsoleAdmin\Plugin\Updates::TRANSIENT_NAME ) );
+	}
+
+	/**
 	 * Test if uninstall.php runs the uninstallation when WordPress calls it.
 	 *
 	 * @return void

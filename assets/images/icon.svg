@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Starship Console Admin">
+	<rect width="256" height="256" rx="32" fill="#000"/>
+	<!-- elbow: vertical bar on the left, merging with a curve into the bar at the top -->
+	<path d="M40 216V88a48 48 0 0 1 48-48h88v36H112a20 20 0 0 0-20 20v120z" fill="#eb943a"/>
+	<!-- end of the bar at the top, with a round cap -->
+	<path d="M184 40h14a18 18 0 0 1 0 36h-14z" fill="#ea9c72"/>
+	<!-- pills of the panel -->
+	<rect x="112" y="104" width="104" height="28" rx="14" fill="#baa4e5"/>
+	<rect x="112" y="142" width="76" height="28" rx="14" fill="#8899ff"/>
+	<rect x="112" y="180" width="104" height="28" rx="14" fill="#cf4f4f"/>
+</svg>

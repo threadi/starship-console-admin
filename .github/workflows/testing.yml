@@ -6,7 +6,7 @@ on:
       - '**'
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -69,7 +69,7 @@ jobs:
           fi
 
   phpunit:
-    name: PHPUnit (PHP ${{ matrix.php-version }})
+    name: PHPUnit (PHP ${{ matrix.php-version }}, WordPress ${{ matrix.wp-version }}${{ matrix.multisite && ', multisite' || '' }})
     runs-on: ubuntu-latest
     # a hanging test should not block the runner for hours (normally the job needs about 2 minutes).
     timeout-minutes: 15
@@ -78,6 +78,17 @@ jobs:
       fail-fast: false
       matrix:
         php-version: ['8.2', '8.3', '8.4', '8.5', '8.6']
+        wp-version: ['latest']
+        # a value of its own, so the multisite entry below becomes a job of its own (and does not change the job for PHP 8.4).
+        multisite: [false]
+        include:
+          # the oldest supported WordPress version ("Requires at least"), with a PHP version it supports.
+          - php-version: '8.2'
+            wp-version: '6.6'
+          # all tests (including tests/Unit/Plugin/Multisite.php) in a multisite.
+          - php-version: '8.4'
+            wp-version: 'latest'
+            multisite: true
     services:
       database:
         # a fixed LTS version, so a new major release does not break the tests unnoticed.
@@ -115,7 +126,56 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y subversion
 
       - name: Setup tests
-        run: bash bin/install-wp-tests.sh wordpress_tests root root 127.0.0.1 latest true
+        run: bash bin/install-wp-tests.sh wordpress_tests root root 127.0.0.1 ${{ matrix.wp-version }} true
 
       - name: Run tests
-        run: composer test
+        run: composer ${{ matrix.multisite && 'test-multisite' || 'test' }}
+
+  # browser tests in WordPress Playground (tests/Playwright), with the latest and the oldest supported WordPress.
+  playwright:
+    name: Playwright (WordPress ${{ matrix.wp-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        wp-version: ['latest', '6.6']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # the repository is mounted into the Playground and needs its autoloader.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # the Playground packages in package-lock.json need Node 24.
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          composer install --no-interaction --no-progress
+          npm ci
+
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright tests
+        env:
+          STARSHIP_PLAYGROUND_WP: ${{ matrix.wp-version }}
+        run: npx playwright test
+
+      - name: Upload test report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-report-wp-${{ matrix.wp-version }}
+          path: playwright-report/
+          retention-days: 14

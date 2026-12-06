@@ -46,5 +46,5 @@
     </rule>
 
     <!-- Minimum WordPress version. -->
-    <config name="minimum_wp_version" value="7.1"/>
+    <config name="minimum_wp_version" value="6.6"/>
 </ruleset>

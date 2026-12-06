@@ -10,3 +10,5 @@ composer.lock
 *.log
 /build/build.properties
 /build/*.txt
+/playwright-report/
+/test-results/

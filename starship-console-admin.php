@@ -9,6 +9,7 @@
  * Author URI:        https://www.thomaszwirner.de
  * License:           GPL-3.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
+ * Update URI:        https://github.com/threadi/starship-console-admin
  * Text Domain:       starship-console-admin
  * Domain Path:       /languages
  *
