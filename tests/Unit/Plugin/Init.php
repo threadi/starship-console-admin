@@ -59,7 +59,6 @@ class Init extends starshipConsoleAdminTests {
 		$this->assertSame( 10, has_action( 'wp_enqueue_scripts', array( \StarshipConsoleAdmin\Plugin\Admin_Bar::get_instance(), 'enqueue_style' ) ) );
 		$this->assertSame( 10, has_action( 'login_enqueue_scripts', array( \StarshipConsoleAdmin\Plugin\Login::get_instance(), 'enqueue_style' ) ) );
 		$this->assertSame( 10, has_action( 'admin_enqueue_scripts', array( \StarshipConsoleAdmin\Plugin\Sound::get_instance(), 'enqueue_script' ) ) );
-		$this->assertSame( 10, has_filter( 'update_plugins_github.com', array( \StarshipConsoleAdmin\Plugin\Updates::get_instance(), 'check' ) ) );
 
 		// each callback is registered only once.
 		global $wp_filter;
@@ -83,7 +82,6 @@ class Init extends starshipConsoleAdminTests {
 			'Admin_Bar'    => array( \StarshipConsoleAdmin\Plugin\Admin_Bar::class ),
 			'Login'        => array( \StarshipConsoleAdmin\Plugin\Login::class ),
 			'Sound'        => array( \StarshipConsoleAdmin\Plugin\Sound::class ),
-			'Updates'      => array( \StarshipConsoleAdmin\Plugin\Updates::class ),
 			'Uninstall'    => array( \StarshipConsoleAdmin\Plugin\Uninstall::class ),
 		);
 	}
@@ -135,7 +133,7 @@ class Init extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_german_translation(): void {
-		$description = 'Admin color scheme “LCARS” and a login page in the LCARS style. Companion plugin for the Starship Console theme, but works without it.';
+		$description = 'Admin color scheme "Starship Console" and a login page in a console style known from popular sci-fi series. Companion plugin for the Starship Console theme, but works without it.';
 
 		// test 1: English is the default.
 		// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
@@ -146,7 +144,7 @@ class Init extends starshipConsoleAdminTests {
 		add_filter( 'locale', static fn(): string => 'de_DE' );
 		\StarshipConsoleAdmin\Plugin\Init::get_instance()->load_textdomain();
 		// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
-		$this->assertSame( 'Admin-Farbschema „LCARS“ und eine Login-Seite im LCARS-Stil. Begleit-Plugin zum Theme Starship Console, funktioniert aber auch ohne es.', __( $description, 'starship-console-admin' ) );
+		$this->assertSame( 'Admin-Farbschema "Starship Console" und eine Login-Seite im Konsolen-Stil, bekannt aus beliebten SciFi-Serien. Begleit-Plugin zum Theme Starship Console, funktioniert aber auch ohne es.', __( $description, 'starship-console-admin' ) );
 		$this->assertTrue( is_textdomain_loaded( 'starship-console-admin' ) );
 	}
 }

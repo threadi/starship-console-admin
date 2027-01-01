@@ -79,10 +79,6 @@ jobs:
           slug: ${{ env.RELEASE_SLUG }}
           ignore-codes: |
             WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound
-          # the plugin is distributed via GitHub and updates itself from its releases there
-          # (header "Update URI", app/Plugin/Updates.php). The WordPress plugin directory does not
-          # allow this, so this check is not used.
-          exclude-checks: plugin_updater
           include-experimental: false
           error-severity: 7
           warning-severity: 6
@@ -133,7 +129,7 @@ jobs:
         if: github.event_name == 'push'
         run: |
           # the section of this version: from its heading up to the next "## " heading.
-          # the heading may be "## 0.4.0", "## [0.4.0]" or "## [0.4.0] - 06.12.2026".
+          # the heading may be "## 0.4.0", "## [0.4.0]" or "## [0.4.0] - 06.12.2027".
           # a test version (e.g. 0.4.0-beta.1) uses the section of its version (0.4.0), if it has none of its own.
           for V in "$VERSION" "${VERSION%%-*}"; do
             awk -v v="$V" '
@@ -156,7 +152,7 @@ jobs:
             release-notes.md
           if-no-files-found: error
 
-  # browser tests with the zip of this release (including the update check, which only runs in a release).
+  # browser tests with the zip of this release.
   e2e:
     name: E2E tests with the release zip
     needs: [build]

@@ -48,12 +48,13 @@ collect() {
   rm -rf "dist/${SLUG:?}"
   mkdir -p "$DIST"
 
+  # the translations in languages/ are not shipped: in a release they come from translate.wordpress.org.
   # only what is listed here ends up in the zip. Nothing is deleted from the plugin directory.
   # rsync stops with an error if one of these paths does not exist.
   # vendor/composer/tmp-* are leftovers of interrupted downloads of composer, *~ are backup files.
   rsync -aR --exclude='.*' --exclude='node_modules/' --exclude='/vendor/composer/tmp-*' --exclude='*~' \
     "${SLUG}.php" uninstall.php readme.txt LICENSE composer.json \
-    app assets languages \
+    app assets \
     vendor/autoload.php vendor/composer \
     "$DIST/"
 

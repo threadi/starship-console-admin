@@ -1,6 +1,6 @@
 {
     "name": "threadi/starship-console-admin",
-    "description": "Admin color scheme “LCARS” and a login page in the LCARS style for WordPress.",
+    "description": "Admin color scheme \"Starship Console\" and a login page in a console style known from popular sci-fi series for WordPress.",
     "type": "wordpress-plugin",
     "license": "GPL-3.0-or-later",
     "authors": [

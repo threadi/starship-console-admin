@@ -11,7 +11,7 @@ namespace StarshipConsoleAdmin\Plugin;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Object which shows the login page in the LCARS style.
+ * Object which shows the login page in the console style.
  */
 class Login {
 
@@ -78,7 +78,7 @@ class Login {
 	}
 
 	/**
-	 * Return the site name as heading of the login page instead of “Powered by WordPress”.
+	 * Return the site name as heading of the login page instead of "Powered by WordPress".
 	 *
 	 * @return string
 	 */

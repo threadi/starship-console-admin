@@ -1,8 +1,8 @@
 import { test, expect, waitForTransition } from './fixtures';
 
 // @ts-ignore
-test('Toolbar on the website in the LCARS style for users with the color scheme', async ({ page, wp }) => {
-    await wp.setColorScheme('lcars');
+test('Toolbar on the website in the console style for users with the color scheme', async ({ page, wp }) => {
+    await wp.setColorScheme('starship');
     await page.goto(`${wp.url}/`);
 
     await expect(page.locator('#wpadminbar')).toBeVisible();
@@ -14,7 +14,7 @@ test('Toolbar on the website in the LCARS style for users with the color scheme'
     const bar = await page.locator('#wpadminbar').evaluate((el: Element) => getComputedStyle(el, '::after').backgroundImage);
     expect(bar).toContain('linear-gradient');
 
-    // the dropdown of the site name as an LCARS panel.
+    // the dropdown of the site name as a console panel.
     await page.locator('#wp-admin-bar-site-name > a').hover();
     const dropdown = page.locator('#wp-admin-bar-site-name .ab-sub-wrapper');
     await expect(dropdown).toBeVisible();
@@ -37,6 +37,6 @@ test('Toolbar on the website stays as it is with another color scheme', async ({
         await expect(page.locator('#wpadminbar')).toBeVisible();
         await expect(page.locator('link#starship-console-admin-bar-css')).toHaveCount(0);
     } finally {
-        await wp.setColorScheme('lcars');
+        await wp.setColorScheme('starship');
     }
 });

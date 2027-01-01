@@ -3,7 +3,7 @@
  *
  * Plays short signal tones on clicks on controls, generated in the browser with
  * the Web Audio API (no audio files). Loaded only for users who use the color
- * scheme “LCARS” and did not switch off the sounds in their profile.
+ * scheme "Starship Console" and did not switch off the sounds in their profile.
  *
  * The tones are the same as in the theme Starship Console.
  *

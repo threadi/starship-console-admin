@@ -1,6 +1,6 @@
 <?php
 /**
- * This file contains the object which registers the admin color scheme “LCARS”.
+ * This file contains the object which registers the admin color scheme "Starship Console".
  *
  * @package starship-console-admin
  */
@@ -11,14 +11,14 @@ namespace StarshipConsoleAdmin\Plugin;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Object which registers the admin color scheme “LCARS”.
+ * Object which registers the admin color scheme "Starship Console".
  */
 class Color_Scheme {
 
 	/**
-	 * The key of the color scheme, saved in the user meta “admin_color”.
+	 * The key of the color scheme, saved in the user meta "admin_color".
 	 */
-	public const KEY = 'lcars';
+	public const KEY = 'starship';
 
 	/**
 	 * Instance of actual object.
@@ -71,7 +71,7 @@ class Color_Scheme {
 	public function register(): void {
 		wp_admin_css_color(
 			self::KEY,
-			_x( 'LCARS', 'admin color scheme', 'starship-console-admin' ),
+			_x( 'Starship Console', 'admin color scheme', 'starship-console-admin' ),
 			$this->get_style_url(),
 			array( '#000000', '#eb943a', '#baa4e5', '#8899ff' ),
 			array(

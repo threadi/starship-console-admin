@@ -13,7 +13,6 @@ use StarshipConsoleAdmin\Plugin\Admin_Bar;
 use StarshipConsoleAdmin\Plugin\Color_Scheme;
 use StarshipConsoleAdmin\Plugin\Sound;
 use StarshipConsoleAdmin\Plugin\Uninstall;
-use StarshipConsoleAdmin\Plugin\Updates;
 use StarshipConsoleAdmin\Tests\starshipConsoleAdminTests;
 
 /**
@@ -64,7 +63,7 @@ class Multisite extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_color_scheme_on_all_websites(): void {
-		$user_id = $this->log_in_with_color_scheme( 'lcars' );
+		$user_id = $this->log_in_with_color_scheme( 'starship' );
 		add_user_to_blog( $this->site_id, $user_id, 'editor' );
 
 		switch_to_blog( $this->site_id );
@@ -84,7 +83,7 @@ class Multisite extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_admin_bar_on_second_website(): void {
-		$user_id = $this->log_in_with_color_scheme( 'lcars' );
+		$user_id = $this->log_in_with_color_scheme( 'starship' );
 		add_user_to_blog( $this->site_id, $user_id, 'editor' );
 		add_filter( 'show_admin_bar', '__return_true' );
 
@@ -99,7 +98,7 @@ class Multisite extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_sound_setting_on_all_websites(): void {
-		$user_id = $this->log_in_with_color_scheme( 'lcars' );
+		$user_id = $this->log_in_with_color_scheme( 'starship' );
 		add_user_to_blog( $this->site_id, $user_id, 'administrator' );
 
 		// switch the sounds off on the second website.
@@ -119,8 +118,8 @@ class Multisite extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_sound_setting_of_other_users(): void {
-		$other_id = $this->log_in_with_color_scheme( 'lcars', 'editor' );
-		$admin_id = $this->log_in_with_color_scheme( 'lcars' );
+		$other_id = $this->log_in_with_color_scheme( 'starship', 'editor' );
+		$admin_id = $this->log_in_with_color_scheme( 'starship' );
 		$_POST    = array( Sound::FIELD . '_nonce' => wp_create_nonce( Sound::NONCE_ACTION ) );
 
 		// test 1: an administrator of the website, but no super admin.
@@ -135,61 +134,21 @@ class Multisite extends starshipConsoleAdminTests {
 	}
 
 	/**
-	 * Test if the release data from GitHub are cached for the whole network.
-	 *
-	 * @return void
-	 */
-	public function test_release_cache_for_network(): void {
-		Updates::get_instance()->delete_cache();
-		$this->add_http_response(
-			'https://api.github.com/repos/threadi/starship-console-admin/releases/latest',
-			200,
-			array(),
-			(string) wp_json_encode(
-				array(
-					'tag_name' => '9.0.0',
-					'assets'   => array(
-						array(
-							'content_type'         => 'application/zip',
-							'browser_download_url' => 'https://github.com/threadi/starship-console-admin/releases/download/9.0.0/starship-console-admin.zip',
-						),
-					),
-				)
-			)
-		);
-
-		// request on the main website.
-		$this->assertSame( '9.0.0', Updates::get_instance()->get_latest_release()['version'] ?? '' );
-
-		// the second website uses the cache.
-		switch_to_blog( $this->site_id );
-		$this->assertSame( '9.0.0', Updates::get_instance()->get_latest_release()['version'] ?? '' );
-		$this->assertCount( 1, $this->get_http_requests() );
-	}
-
-	/**
-	 * Test if the uninstallation resets the users of all websites and removes the network-wide cache.
+	 * Test if the uninstallation resets the users of all websites.
 	 *
 	 * @return void
 	 */
 	public function test_uninstall_in_network(): void {
-		$user_main   = $this->log_in_with_color_scheme( 'lcars' );
-		$user_second = $this->log_in_with_color_scheme( 'lcars' );
+		$user_main   = $this->log_in_with_color_scheme( 'starship' );
+		$user_second = $this->log_in_with_color_scheme( 'starship' );
 		add_user_to_blog( $this->site_id, $user_second, 'editor' );
 		remove_user_from_blog( $user_second, get_main_site_id() );
 		update_user_meta( $user_second, Sound::META_KEY, 'off' );
-
-		// the cache was filled on the second website.
-		switch_to_blog( $this->site_id );
-		set_site_transient( Updates::TRANSIENT_NAME, array( 'version' => '9.0.0' ) );
-		restore_current_blog();
 
 		Uninstall::get_instance()->run();
 
 		$this->assertSame( '', get_user_meta( $user_main, 'admin_color', true ) );
 		$this->assertSame( '', get_user_meta( $user_second, 'admin_color', true ) );
 		$this->assertSame( '', get_user_meta( $user_second, Sound::META_KEY, true ) );
-		switch_to_blog( $this->site_id );
-		$this->assertFalse( get_site_transient( Updates::TRANSIENT_NAME ) );
 	}
 }

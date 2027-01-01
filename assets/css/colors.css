@@ -1,25 +1,25 @@
 @charset "UTF-8";
 /**
- * Admin color scheme “LCARS”.
+ * Admin color scheme "Starship Console".
  *
  * Part 1 builds the color scheme from the WordPress core sources
  * (src/scss/wp-core/, taken from WordPress 7.1.5), just like the bundled
- * schemes do. Part 2 adds LCARS shapes and the font Antonio.
+ * schemes do. Part 2 adds console shapes and the font Antonio.
  */
 /**
- * Configuration of the WordPress core color scheme sources for “LCARS”.
+ * Configuration of the WordPress core color scheme sources for "Starship Console".
  *
  * Must be loaded before wp-core/admin or wp-core/admin-bar.
  */
 /**
- * Shared LCARS colors, font and helpers.
+ * Shared console colors, font and helpers.
  */
 /* Darker orange for UI accents on light backgrounds (text contrast ≥ 4.5:1), with its darker variants. */
 /* Lighter orange for hovered primary buttons. */
 /* Return the channels of a color as "r, g, b" for the "--rgb" custom properties. */
-/* Height of the bars and stripes of the LCARS frame. */
-/* Segmented LCARS bar as a background. */
-/* LCARS look of the toolbar: font and segmented bar below it. */
+/* Height of the bars and stripes of the console frame. */
+/* Segmented console bar as a background. */
+/* Console look of the toolbar: font and segmented bar below it. */
 /* -------------------------------------------------- Part 1: color scheme */
 /*
  * Button mixin - creates a primary button effect.
@@ -824,7 +824,7 @@ div#wp-responsive-toggle a:before {
   color: #3b4fd8;
 }
 
-/* ----------------------------------------------- Part 2: LCARS additions */
+/* ----------------------------------------------- Part 2: console additions */
 @font-face {
   font-family: "Antonio";
   font-style: normal;
@@ -901,12 +901,12 @@ div#wp-responsive-toggle a:before {
   color: #000;
 }
 
-/* Nested dropdowns (e.g. “My Sites” in a multisite) get the pill as well. */
+/* Nested dropdowns (e.g. "My Sites" in a multisite) get the pill as well. */
 #wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a {
   border-radius: 999px;
 }
 
-/* User menu: name and links in the LCARS font as well. */
+/* User menu: name and links in the console font as well. */
 #wpadminbar #wp-admin-bar-my-account .display-name,
 #wpadminbar #wp-admin-bar-user-info .display-name,
 #wpadminbar #wp-admin-bar-user-info .username,
@@ -929,7 +929,7 @@ div#wp-responsive-toggle a:before {
 }
 
 /* Theme color of the block editor components and core buttons. */
-body.admin-color-lcars {
+body.admin-color-starship {
   --wp-admin-theme-color: #a85a0f;
   --wp-admin-theme-color--rgb: 168, 90, 15;
   --wp-admin-theme-color-darker-10: #914d0d;
@@ -968,7 +968,7 @@ body.admin-color-lcars {
 }
 
 /*
- * LCARS elbow: a stripe along the left edge of the menu column merges at the
+ * Console elbow: a stripe along the left edge of the menu column merges at the
  * top with a curve into the bar below the toolbar.
  * Only when the menu column is visible (not on narrow screens).
  */
@@ -1037,7 +1037,7 @@ body.admin-color-lcars {
     left: 36px;
   }
 }
-/* Buttons as pills; primary buttons in LCARS orange with black text for good contrast. */
+/* Buttons as pills; primary buttons in orange with black text for good contrast. */
 .wp-core-ui .button,
 .wp-core-ui .button-primary,
 .wp-core-ui .button-secondary,
@@ -1066,7 +1066,7 @@ body.admin-color-lcars {
 }
 
 /*
- * Notices in the LCARS button format: rounded on both sides with a broad
+ * Notices in the console button format: rounded on both sides with a broad
  * colored cap on the left. The cap keeps the color of the notice type.
  */
 .notice,

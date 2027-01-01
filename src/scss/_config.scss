@@ -1,26 +1,26 @@
 /**
- * Configuration of the WordPress core color scheme sources for “LCARS”.
+ * Configuration of the WordPress core color scheme sources for "Starship Console".
  *
  * Must be loaded before wp-core/admin or wp-core/admin-bar.
  */
 
-@use "lcars";
+@use "starship";
 
 @use "wp-core/variables" with (
-	$scheme-name: "lcars",
-	$base-color: lcars.$black,
-	$icon-color: lcars.$violet,
-	$highlight-color: lcars.$orange,
-	$notification-color: lcars.$red,
-	$menu-highlight-text: lcars.$black,
-	$menu-highlight-icon: lcars.$black,
-	$menu-submenu-text: lcars.$violet,
-	$menu-submenu-focus-text: lcars.$orange,
+	$scheme-name: "starship",
+	$base-color: starship.$black,
+	$icon-color: starship.$violet,
+	$highlight-color: starship.$orange,
+	$notification-color: starship.$red,
+	$menu-highlight-text: starship.$black,
+	$menu-highlight-icon: starship.$black,
+	$menu-submenu-text: starship.$violet,
+	$menu-submenu-focus-text: starship.$orange,
 	$menu-submenu-background: #111,
 	$menu-bubble-text: #fff,
-	$button-color: lcars.$orange,
-	$form-checked: lcars.$orange,
-	$link: lcars.$link-blue,
-	$link-focus: lcars.$link-blue-focus,
+	$button-color: starship.$orange,
+	$form-checked: starship.$orange,
+	$link: starship.$link-blue,
+	$link-focus: starship.$link-blue-focus,
 	$custom-welcome-panel: "false"
 );

@@ -1,11 +1,11 @@
-# Copyright (C) 2026 Thomas Zwirner
+# Copyright (C) 2027 Thomas Zwirner
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Starship Console Admin\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-06 11:42+0000\n"
-"PO-Revision-Date: 2026-12-06 11:42+0000\n"
+"POT-Creation-Date: 2027-01-01 10:00+0000\n"
+"PO-Revision-Date: 2027-01-01 10:00+0000\n"
 "Last-Translator: Thomas Zwirner\n"
 "Language-Team: German\n"
 "Language: de_DE\n"
@@ -17,8 +17,8 @@ msgstr ""
 
 #: app/Plugin/Color_Scheme.php:74
 msgctxt "admin color scheme"
-msgid "LCARS"
-msgstr "LCARS"
+msgid "Starship Console"
+msgstr "Starship Console"
 
 #: app/Plugin/Sound.php:167
 msgid "Sounds"
@@ -29,8 +29,8 @@ msgid "Play short signal tones when clicking controls"
 msgstr "Beim Klick auf Bedienelemente kurze Signaltöne abspielen"
 
 #: app/Plugin/Sound.php:174
-msgid "Only with the color scheme “LCARS”."
-msgstr "Nur mit dem Farbschema „LCARS“."
+msgid "Only with the color scheme \"Starship Console\"."
+msgstr "Nur mit dem Farbschema \"Starship Console\"."
 
 #. Name of the plugin
 #: starship-console-admin.php
@@ -40,10 +40,10 @@ msgstr "Starship Console Admin"
 #. Description of the plugin
 #: starship-console-admin.php
 msgid ""
-"Admin color scheme “LCARS” and a login page in the LCARS style. Companion "
-"plugin for the Starship Console theme, but works without it."
+"Admin color scheme \"Starship Console\" and a login page in a console style known from "
+"popular sci-fi series. Companion plugin for the Starship Console theme, but works without it."
 msgstr ""
-"Admin-Farbschema „LCARS“ und eine Login-Seite im LCARS-Stil. Begleit-Plugin "
+"Admin-Farbschema \"Starship Console\" und eine Login-Seite im Konsolen-Stil, bekannt aus beliebten SciFi-Serien. Begleit-Plugin "
 "zum Theme Starship Console, funktioniert aber auch ohne es."
 
 #. Author of the plugin

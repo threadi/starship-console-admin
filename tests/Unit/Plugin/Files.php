@@ -15,7 +15,7 @@ use StarshipConsoleAdmin\Tests\starshipConsoleAdminTests;
 class Files extends starshipConsoleAdminTests {
 
 	/**
-	 * Return the style, script and image files and a text each of them must contain.
+	 * Return the style and script files and a text each of them must contain.
 	 *
 	 * @return array<string,array{0: string, 1: string}>
 	 */
@@ -31,7 +31,6 @@ class Files extends starshipConsoleAdminTests {
 			'wp 6.6 check mark'      => array( 'assets/css/colors.min.css', 'input[type=checkbox]:checked::before' ),
 			'toolbar dropdowns'      => array( 'assets/css/admin-bar.min.css', '#wpadminbar .menupop .ab-sub-wrapper' ),
 			'sound script'           => array( 'assets/js/sound.js', 'AudioContext' ),
-			'icon for updates'       => array( 'assets/images/icon.svg', '<svg' ),
 		);
 	}
 
@@ -78,6 +77,26 @@ class Files extends starshipConsoleAdminTests {
 		$this->assertFileExists( TESTS_PLUGIN_DIR . '/languages/starship-console-admin.pot' );
 		$this->assertFileExists( TESTS_PLUGIN_DIR . '/languages/starship-console-admin-de_DE.po' );
 		$this->assertFileExists( TESTS_PLUGIN_DIR . '/languages/starship-console-admin-de_DE.mo' );
+	}
+
+	/**
+	 * Test that no brand names are used in the files which are shipped.
+	 *
+	 * @return void
+	 */
+	public function test_no_brand_names(): void {
+		$files = array( 'starship-console-admin.php', 'uninstall.php', 'readme.txt', 'composer.json' );
+		foreach ( array( 'app/Plugin/*.php', 'assets/css/*.css', 'assets/js/*.js', 'languages/*.po*', 'languages/*.mo' ) as $pattern ) {
+			$matches = (array) glob( TESTS_PLUGIN_DIR . '/' . $pattern );
+			$this->assertNotEmpty( $matches, $pattern );
+			foreach ( $matches as $file ) {
+				$files[] = substr( (string) $file, strlen( TESTS_PLUGIN_DIR ) + 1 );
+			}
+		}
+		foreach ( $files as $file ) {
+			$content = (string) file_get_contents( TESTS_PLUGIN_DIR . '/' . $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+			$this->assertDoesNotMatchRegularExpression( '/star ?trek|lcars|paramount|\bCBS\b|starfleet|okuda|\bTNG\b|\bNCC\b|holodeck|jefferies/i', $content, $file );
+		}
 	}
 
 	/**

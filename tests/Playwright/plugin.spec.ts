@@ -12,7 +12,7 @@ test('Plugin is active and the dashboard loads without errors', async ({ page, w
     await expect(page.locator('body')).not.toContainText(/Fatal error|Warning:|Notice:|Deprecated:/);
 
     // the color scheme of the plugin is loaded.
-    await expect(page.locator('body')).toHaveClass(/admin-color-lcars/);
+    await expect(page.locator('body')).toHaveClass(/admin-color-starship/);
     await expect(page.locator('link#colors-css')).toHaveAttribute('href', /\/starship-console-admin\/assets\/css\/colors\.min\.css/);
 
     // no JavaScript error must occur.
@@ -30,7 +30,7 @@ test('Plugin is listed as active plugin', async ({ page, wp }) => {
 test('Color scheme can be selected in the profile', async ({ page, wp }) => {
     await page.goto(wp.adminUrl('profile.php'));
 
-    const option = page.locator('#admin_color_lcars');
+    const option = page.locator('#admin_color_starship');
     await expect(option).toBeChecked();
-    await expect(page.locator('label[for="admin_color_lcars"]')).toHaveText('LCARS');
+    await expect(page.locator('label[for="admin_color_starship"]')).toHaveText('Starship Console');
 });

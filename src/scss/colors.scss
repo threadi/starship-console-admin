@@ -1,9 +1,9 @@
 /**
- * Admin color scheme “LCARS”.
+ * Admin color scheme "Starship Console".
  *
  * Part 1 builds the color scheme from the WordPress core sources
  * (src/scss/wp-core/, taken from WordPress 7.1.5), just like the bundled
- * schemes do. Part 2 adds LCARS shapes and the font Antonio.
+ * schemes do. Part 2 adds console shapes and the font Antonio.
  */
 
 @use "sass:color";
@@ -12,15 +12,15 @@
 /* -------------------------------------------------- Part 1: color scheme */
 
 @use "wp-core/admin";
-@use "lcars" as *;
+@use "starship" as *;
 
-/* ----------------------------------------------- Part 2: LCARS additions */
+/* ----------------------------------------------- Part 2: console additions */
 
 @include font-face;
 @include admin-bar;
 
 /* Theme color of the block editor components and core buttons. */
-body.admin-color-lcars {
+body.admin-color-starship {
 	--wp-admin-theme-color: #{$theme-orange};
 	--wp-admin-theme-color--rgb: #{rgb-channels($theme-orange)};
 	--wp-admin-theme-color-darker-10: #{$theme-orange-darker-10};
@@ -59,18 +59,18 @@ body.admin-color-lcars {
 }
 
 /*
- * LCARS elbow: a stripe along the left edge of the menu column merges at the
+ * Console elbow: a stripe along the left edge of the menu column merges at the
  * top with a curve into the bar below the toolbar.
  * Only when the menu column is visible (not on narrow screens).
  */
-$lcars-stripe: $bar;
-$lcars-bar: $bar;
+$starship-stripe: $bar;
+$starship-bar: $bar;
 
 @media screen and (min-width: 783px) {
 	#adminmenuback {
 		top: 32px; // Bottom edge of the toolbar, so that the curve is visible.
 		border-top-left-radius: 26px;
-		box-shadow: inset $lcars-stripe $lcars-bar 0 $orange;
+		box-shadow: inset $starship-stripe $starship-bar 0 $orange;
 	}
 
 	#adminmenuwrap,
@@ -79,7 +79,7 @@ $lcars-bar: $bar;
 	}
 
 	#adminmenuwrap {
-		padding-top: $lcars-bar;
+		padding-top: $starship-bar;
 	}
 }
 
@@ -138,7 +138,7 @@ $lcars-bar: $bar;
 	}
 }
 
-/* Buttons as pills; primary buttons in LCARS orange with black text for good contrast. */
+/* Buttons as pills; primary buttons in orange with black text for good contrast. */
 .wp-core-ui .button,
 .wp-core-ui .button-primary,
 .wp-core-ui .button-secondary,
@@ -167,7 +167,7 @@ $lcars-bar: $bar;
 }
 
 /*
- * Notices in the LCARS button format: rounded on both sides with a broad
+ * Notices in the console button format: rounded on both sides with a broad
  * colored cap on the left. The cap keeps the color of the notice type.
  */
 .notice,

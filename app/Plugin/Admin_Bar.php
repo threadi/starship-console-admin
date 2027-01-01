@@ -11,7 +11,7 @@ namespace StarshipConsoleAdmin\Plugin;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Object which loads the LCARS toolbar on the front end.
+ * Object which loads the console toolbar on the front end.
  */
 class Admin_Bar {
 
@@ -62,9 +62,9 @@ class Admin_Bar {
 	}
 
 	/**
-	 * Return whether the LCARS toolbar should be loaded in this request.
+	 * Return whether the console toolbar should be loaded in this request.
 	 *
-	 * Only on the front end, for logged-in users who see the toolbar and use the color scheme “LCARS”.
+	 * Only on the front end, for logged-in users who see the toolbar and use the color scheme "Starship Console".
 	 *
 	 * @return bool
 	 */
@@ -77,7 +77,7 @@ class Admin_Bar {
 	}
 
 	/**
-	 * Load the style file of the LCARS toolbar.
+	 * Load the style file of the console toolbar.
 	 *
 	 * @return void
 	 */
