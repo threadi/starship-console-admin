@@ -61,19 +61,23 @@ class Init {
 		Admin_Bar::get_instance()->init();
 		Login::get_instance()->init();
 		Sound::get_instance()->init();
-		Updates::get_instance()->init();
 	}
 
 	/**
 	 * Load the translations of this plugin.
 	 *
-	 * The plugin ships a German translation in languages/. WordPress uses this directory only as fallback:
-	 * translations from translate.wordpress.org in wp-content/languages/plugins/ take precedence.
+	 * Only used in the repository: languages/ is not part of a release, where the translations come from
+	 * translate.wordpress.org. WordPress loads those itself, and they take precedence over this directory.
 	 *
 	 * @return void
 	 */
 	public function load_textdomain(): void {
-		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- registers the bundled translations as fallback, see above.
+		// bail if the directory is missing, as in a release.
+		if ( ! is_dir( Helper::get_plugin_path( 'languages' ) ) ) {
+			return;
+		}
+
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- only in the repository, see above.
 		load_plugin_textdomain( 'starship-console-admin', false, dirname( plugin_basename( STARSHIP_CONSOLE_ADMIN_PLUGIN ) ) . '/languages' );
 	}
 }

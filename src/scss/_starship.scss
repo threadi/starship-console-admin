@@ -1,5 +1,5 @@
 /**
- * Shared LCARS colors, font and helpers.
+ * Shared console colors, font and helpers.
  */
 
 @use "sass:color";
@@ -7,9 +7,9 @@
 $black: #000;
 $orange: #eb943a;
 $violet: #baa4e5;
-$bluey: #8899ff;
+$blue: #8899ff;
 $red: #cf4f4f;
-$butterscotch: #ea9c72;
+$apricot: #ea9c72;
 $link-blue: #3b4fd8;
 $link-blue-focus: #2336b2;
 
@@ -28,7 +28,7 @@ $orange-light: #efa85f;
 
 $font: Antonio, "Arial Narrow", "Avenir Next Condensed", sans-serif;
 
-/* Height of the bars and stripes of the LCARS frame. */
+/* Height of the bars and stripes of the console frame. */
 $bar: 6px;
 
 @mixin font-face {
@@ -41,23 +41,23 @@ $bar: 6px;
 	}
 }
 
-/* Segmented LCARS bar as a background. */
+/* Segmented console bar as a background. */
 @mixin segmented-bar {
 	background: linear-gradient(
 		to right,
 		$orange 0 38%,
 		$black 38% calc(38% + 4px),
-		$butterscotch calc(38% + 4px) 44%,
+		$apricot calc(38% + 4px) 44%,
 		$black 44% calc(44% + 4px),
 		$violet calc(44% + 4px) 70%,
 		$black 70% calc(70% + 4px),
-		$bluey calc(70% + 4px) 94%,
+		$blue calc(70% + 4px) 94%,
 		$black 94% calc(94% + 4px),
 		$red calc(94% + 4px) 100%
 	);
 }
 
-/* LCARS look of the toolbar: font and segmented bar below it. */
+/* Console look of the toolbar: font and segmented bar below it. */
 @mixin admin-bar {
 	#wpadminbar .ab-item,
 	#wpadminbar .ab-label,
@@ -97,7 +97,7 @@ $bar: 6px;
 
 	/* Second group (e.g. the links in the WordPress menu) separated by a line. */
 	#wpadminbar .quicklinks .menupop ul.ab-sub-secondary {
-		border-top: 2px solid $butterscotch;
+		border-top: 2px solid $apricot;
 		margin: 4px 8px 0 4px;
 	}
 
@@ -128,12 +128,12 @@ $bar: 6px;
 		color: $black;
 	}
 
-	/* Nested dropdowns (e.g. “My Sites” in a multisite) get the pill as well. */
+	/* Nested dropdowns (e.g. "My Sites" in a multisite) get the pill as well. */
 	#wpadminbar .quicklinks .ab-sub-wrapper .menupop.hover > a {
 		border-radius: 999px;
 	}
 
-	/* User menu: name and links in the LCARS font as well. */
+	/* User menu: name and links in the console font as well. */
 	#wpadminbar #wp-admin-bar-my-account .display-name,
 	#wpadminbar #wp-admin-bar-user-info .display-name,
 	#wpadminbar #wp-admin-bar-user-info .username,

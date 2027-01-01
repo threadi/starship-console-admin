@@ -61,12 +61,12 @@ class Admin_Bar extends starshipConsoleAdminTests {
 	}
 
 	/**
-	 * Test if the style is loaded on the front end for users with the color scheme "LCARS".
+	 * Test if the style is loaded on the front end for users with the color scheme "Starship Console".
 	 *
 	 * @return void
 	 */
-	public function test_loaded_for_lcars_users(): void {
-		$this->log_in_with_color_scheme( 'lcars' );
+	public function test_loaded_for_starship_users(): void {
+		$this->log_in_with_color_scheme( 'starship' );
 
 		$this->assertTrue( \StarshipConsoleAdmin\Plugin\Admin_Bar::get_instance()->is_needed() );
 		do_action( 'wp_enqueue_scripts' );
@@ -84,7 +84,7 @@ class Admin_Bar extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_not_loaded_without_toolbar(): void {
-		$this->log_in_with_color_scheme( 'lcars' );
+		$this->log_in_with_color_scheme( 'starship' );
 		remove_all_filters( 'show_admin_bar' );
 		add_filter( 'show_admin_bar', '__return_false' );
 
@@ -97,7 +97,7 @@ class Admin_Bar extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_not_loaded_in_admin(): void {
-		$this->log_in_with_color_scheme( 'lcars' );
+		$this->log_in_with_color_scheme( 'starship' );
 		set_current_screen( 'dashboard' );
 
 		$this->assertFalse( \StarshipConsoleAdmin\Plugin\Admin_Bar::get_instance()->is_needed() );

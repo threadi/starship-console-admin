@@ -1,14 +1,14 @@
 /**
- * Toolbar in the LCARS style on the front end.
+ * Toolbar in the console style on the front end.
  *
- * Loaded on the front end for users who selected the color scheme “LCARS”.
- * Uses the admin bar part of the core color scheme sources plus the LCARS font
+ * Loaded on the front end for users who selected the color scheme "Starship Console".
+ * Uses the admin bar part of the core color scheme sources plus the console font
  * and the segmented bar.
  */
 
 @use "config";
 @use "wp-core/admin-bar";
-@use "lcars";
+@use "starship";
 
-@include lcars.font-face;
-@include lcars.admin-bar;
+@include starship.font-face;
+@include starship.admin-bar;

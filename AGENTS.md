@@ -25,26 +25,27 @@ cd build && ant build        # the same with tests, version from build/build.pro
 |------|------|
 | `starship-console-admin.php` | Bootstrap, constants `STARSHIP_CONSOLE_ADMIN_PLUGIN`, `STARSHIP_CONSOLE_ADMIN_VERSION` |
 | `app/Plugin/Init.php` | Initialization, loads the translations and the features |
-| `app/Plugin/Color_Scheme.php` | Admin color scheme “LCARS” (key `lcars`) |
-| `app/Plugin/Admin_Bar.php` | LCARS toolbar on the front end for users with the scheme |
-| `app/Plugin/Login.php` | Login page in the LCARS style |
-| `app/Plugin/Updates.php` | Updates from the GitHub releases (header `Update URI`); `TESTED`, `REQUIRES`, `REQUIRES_PHP` must match the headers (tested) |
+| `app/Plugin/Color_Scheme.php` | Admin color scheme "Starship Console" (key `starship`) |
+| `app/Plugin/Admin_Bar.php` | Console toolbar on the front end for users with the scheme |
+| `app/Plugin/Login.php` | Login page in the console style |
 | `app/Plugin/Sound.php`, `assets/js/sound.js` | Sounds in the dashboard; setting per user in the profile (user meta `starship_console_admin_sound` = `off`) |
 | `app/Plugin/Uninstall.php`, `uninstall.php` | Uninstallation |
 | `tests/Unit/`, `tests/Playwright/` | PHPUnit tests (also in a multisite) and browser tests; a new feature gets tests in both where it shows in the browser |
 | `app/Plugin/Helper.php` | URLs, paths, style suffix, version |
 | `src/scss/` | SCSS sources; `wp-core/` holds the core sources of WordPress (do not edit by hand) |
-| `src/scss/colors.scss` | Color scheme; the last section covers WordPress before 7.0 (“Requires at least” is 6.6) |
+| `src/scss/colors.scss` | Color scheme; the last section covers WordPress before 7.0 ("Requires at least" is 6.6) |
 | `assets/css/` | Compiled styles (committed) and `login.css` |
-| `languages/` | POT file and German translation |
+| `languages/` | POT file and German translation (not part of the release, there they come from translate.wordpress.org) |
+| `.wordpress-org/` | Icon and banner for the WordPress plugin directory (SVN directory `assets/`, not part of the release) |
 | `tests/Unit/` | PHPUnit tests with the WordPress test suite |
 
 ## Principles
 
-- The plugin saves no data of its own. The only data it touches is the user meta `admin_color` with the value `lcars`, which the uninstallation removes.
-- The color scheme is built from the core sources of WordPress. LCARS additions go into `src/scss/colors.scss`, shared values into `_lcars.scss`; never change files in `src/scss/wp-core/` by hand.
-- After every change of the SCSS sources run `npm run build` and commit the compiled files; the workflow “Testing” fails otherwise.
+- The plugin saves no data of its own. The only data it touches is the user meta `admin_color` with the value `starship`, which the uninstallation removes.
+- The color scheme is built from the core sources of WordPress. Console additions go into `src/scss/colors.scss`, shared values into `_starship.scss`; never change files in `src/scss/wp-core/` by hand.
+- After every change of the SCSS sources run `npm run build` and commit the compiled files; the workflow "Testing" fails otherwise.
 - No queries in normal requests: the front-end check only reads the user option of the logged-in user.
+- No brand names of films, series or their rights holders in code, texts, file names or keys; `tests/Unit/Plugin/Files.php` checks this.
 
 ## Coding conventions
 
@@ -64,6 +65,7 @@ cd build && ant build        # the same with tests, version from build/build.pro
 ## Do not
 
 - Delete anything without asking the author first.
+- Add an own update check or the header `Update URI`: the WordPress plugin directory does not allow it.
 - Edit `src/scss/wp-core/` or `vendor/` by hand.
 - Ship `AGENTS.md`, `tests/`, `src/` or `bin/` in the plugin ZIP: `bin/build-release.sh` lists the shipped paths explicitly.
-- Rename the release asset `starship-console-admin.zip`: the update check (`app/Plugin/Updates.php`) and the Playground demo download it.
+- Rename the release asset `starship-console-admin.zip`: the Playground demo downloads it.

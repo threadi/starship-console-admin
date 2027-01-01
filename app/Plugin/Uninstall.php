@@ -50,15 +50,13 @@ class Uninstall {
 	/**
 	 * Run the uninstallation.
 	 *
-	 * Users who use the color scheme “LCARS” get the default color scheme of WordPress back,
-	 * as the scheme no longer exists without the plugin. The setting of the sounds and the
-	 * cached data of the latest release on GitHub are removed.
+	 * Users who use the color scheme "Starship Console" get the default color scheme of WordPress back,
+	 * as the scheme no longer exists without the plugin. The setting of the sounds is removed.
 	 *
 	 * @return void
 	 */
 	public function run(): void {
 		delete_metadata( 'user', 0, 'admin_color', Color_Scheme::KEY, true );
 		delete_metadata( 'user', 0, Sound::META_KEY, '', true );
-		Updates::get_instance()->delete_cache();
 	}
 }

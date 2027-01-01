@@ -1,12 +1,12 @@
 /**
- * Colors, which WordPress before 7.0 sets as fixed blue values (see the section “WordPress before 7.0”
+ * Colors, which WordPress before 7.0 sets as fixed blue values (see the section "WordPress before 7.0"
  * in src/scss/colors.scss). With every supported WordPress version they must look the same.
  */
 import { test, expect, pluginFile } from './fixtures';
 
 // @ts-ignore
 test.beforeEach(async ({ wp }) => {
-    await wp.setColorScheme('lcars');
+    await wp.setColorScheme('starship');
 });
 
 // @ts-ignore
@@ -79,6 +79,6 @@ test('Other color schemes are not changed', async ({ page, wp }) => {
         await expect(page.locator('link[href*="/starship-console-admin/assets/css/colors"]')).toHaveCount(0);
         await expect(page.locator('#adminmenu .wp-menu-name').first()).not.toHaveCSS('font-family', /Antonio/);
     } finally {
-        await wp.setColorScheme('lcars');
+        await wp.setColorScheme('starship');
     }
 });

@@ -147,7 +147,7 @@ export class WordPress {
     /**
      * Set the admin color scheme of a user.
      *
-     * @param scheme The key of the color scheme, e.g. "lcars" or "fresh".
+     * @param scheme The key of the color scheme, e.g. "starship" or "fresh".
      * @param login  The login name of the user.
      */
     async setColorScheme(scheme: string, login = 'admin'): Promise<void> {
@@ -226,7 +226,7 @@ export const test = base.extend<{}, { cli: CliServer; wp: WordPress }>({
                         { step: 'setSiteOptions', options: { blogname: siteName } },
                         {
                             step: 'runPHP',
-                            code: "<?php require_once '/wordpress/wp-load.php'; update_user_meta( get_user_by( 'login', 'admin' )->ID, 'admin_color', 'lcars' );",
+                            code: "<?php require_once '/wordpress/wp-load.php'; update_user_meta( get_user_by( 'login', 'admin' )->ID, 'admin_color', 'starship' );",
                         },
                     ],
                 },

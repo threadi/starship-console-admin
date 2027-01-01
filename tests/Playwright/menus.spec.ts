@@ -10,7 +10,7 @@ const MIN_CONTRAST = 3;
 
 // @ts-ignore
 test.beforeEach(async ({ wp }) => {
-    await wp.setColorScheme('lcars');
+    await wp.setColorScheme('starship');
 });
 
 for (const adminPage of ['index.php', 'upload.php']) {
@@ -91,7 +91,7 @@ test('Entries of the toolbar dropdowns are readable on hover and focus', async (
 });
 
 // @ts-ignore
-test('Flyout menus are LCARS panels', async ({ page, wp }) => {
+test('Flyout menus are console panels', async ({ page, wp }) => {
     await page.goto(wp.adminUrl('index.php'));
 
     // the flyout of "Posts" (not the current menu item).
@@ -120,7 +120,7 @@ test('Flyout menus are LCARS panels', async ({ page, wp }) => {
 });
 
 // @ts-ignore
-test('Toolbar dropdowns are LCARS panels', async ({ page, wp }) => {
+test('Toolbar dropdowns are console panels', async ({ page, wp }) => {
     await page.goto(wp.adminUrl('index.php'));
 
     await page.locator('#wp-admin-bar-new-content > a').hover();

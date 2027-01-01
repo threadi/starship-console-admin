@@ -28,10 +28,10 @@ class Color_Scheme extends starshipConsoleAdminTests {
 		\StarshipConsoleAdmin\Plugin\Color_Scheme::get_instance()->register();
 
 		$this->assertIsArray( $_wp_admin_css_colors );
-		$this->assertArrayHasKey( 'lcars', $_wp_admin_css_colors );
+		$this->assertArrayHasKey( 'starship', $_wp_admin_css_colors );
 
-		$scheme = $_wp_admin_css_colors['lcars'];
-		$this->assertSame( 'LCARS', $scheme->name );
+		$scheme = $_wp_admin_css_colors['starship'];
+		$this->assertSame( 'Starship Console', $scheme->name );
 		$this->assertSame( array( '#000000', '#eb943a', '#baa4e5', '#8899ff' ), $scheme->colors );
 		$this->assertSame( '#baa4e5', $scheme->icon_colors['base'] );
 		$this->assertStringContainsString( 'starship-console-admin/assets/css/colors', $scheme->url );
@@ -79,12 +79,12 @@ class Color_Scheme extends starshipConsoleAdminTests {
 		$this->assertFalse( $color_scheme->is_used_by() );
 		$this->assertFalse( $color_scheme->is_used_by( $other_user_id ) );
 
-		// test 3: a user with the color scheme "LCARS".
-		$lcars_user_id = $this->log_in_with_color_scheme( 'lcars' );
+		// test 3: a user with the color scheme "Starship Console".
+		$starship_user_id = $this->log_in_with_color_scheme( 'starship' );
 		$this->assertTrue( $color_scheme->is_used_by() );
-		$this->assertTrue( $color_scheme->is_used_by( $lcars_user_id ) );
+		$this->assertTrue( $color_scheme->is_used_by( $starship_user_id ) );
 
-		// test 4: another user given explicitly while the LCARS user is logged in.
+		// test 4: another user given explicitly while the console user is logged in.
 		$this->assertFalse( $color_scheme->is_used_by( $other_user_id ) );
 	}
 }

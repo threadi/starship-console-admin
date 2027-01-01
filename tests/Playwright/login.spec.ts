@@ -1,7 +1,7 @@
 import { test, expect, siteName } from './fixtures';
 
 // @ts-ignore
-test('Login page in the LCARS style', async ({ page, wp }) => {
+test('Login page in the console style', async ({ page, wp }) => {
     await page.goto(`${wp.url}/wp-login.php?loggedout=true`);
 
     // the style of the plugin is loaded.

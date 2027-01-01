@@ -54,8 +54,8 @@ class Sound extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_is_enabled_for(): void {
-		$user_1 = $this->log_in_with_color_scheme( 'lcars' );
-		$user_2 = $this->log_in_with_color_scheme( 'lcars' );
+		$user_1 = $this->log_in_with_color_scheme( 'starship' );
+		$user_2 = $this->log_in_with_color_scheme( 'starship' );
 
 		// test 1: on by default.
 		$this->assertTrue( Sound_Object::get_instance()->is_enabled_for( $user_1 ) );
@@ -70,12 +70,12 @@ class Sound extends starshipConsoleAdminTests {
 	}
 
 	/**
-	 * Test if the script is loaded in the dashboard for users with the color scheme "LCARS".
+	 * Test if the script is loaded in the dashboard for users with the color scheme "Starship Console".
 	 *
 	 * @return void
 	 */
 	public function test_enqueue_script(): void {
-		$this->log_in_with_color_scheme( 'lcars' );
+		$this->log_in_with_color_scheme( 'starship' );
 		$this->go_to_dashboard();
 
 		$this->assertTrue( Sound_Object::get_instance()->is_needed() );
@@ -97,7 +97,7 @@ class Sound extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_enqueue_script_with_filter(): void {
-		$this->log_in_with_color_scheme( 'lcars' );
+		$this->log_in_with_color_scheme( 'starship' );
 		$this->go_to_dashboard();
 		add_filter(
 			'starship_console_admin_sound_config',
@@ -125,14 +125,14 @@ class Sound extends starshipConsoleAdminTests {
 		$this->go_to_dashboard();
 		$this->assertFalse( Sound_Object::get_instance()->is_needed() );
 
-		// test 2: "LCARS", but the sounds are switched off.
-		$user_id = $this->log_in_with_color_scheme( 'lcars' );
+		// test 2: "Starship Console", but the sounds are switched off.
+		$user_id = $this->log_in_with_color_scheme( 'starship' );
 		update_user_meta( $user_id, Sound_Object::META_KEY, 'off' );
 		$this->assertFalse( Sound_Object::get_instance()->is_needed() );
 		do_action( 'admin_enqueue_scripts', 'index.php' );
 		$this->assertFalse( wp_script_is( Sound_Object::HANDLE, 'enqueued' ) );
 
-		// test 3: "LCARS" on the front end.
+		// test 3: "Starship Console" on the front end.
 		delete_user_meta( $user_id, Sound_Object::META_KEY );
 		set_current_screen( 'front' );
 		$this->assertFalse( Sound_Object::get_instance()->is_needed() );
@@ -144,7 +144,7 @@ class Sound extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_show_field(): void {
-		$user_id = $this->log_in_with_color_scheme( 'lcars' );
+		$user_id = $this->log_in_with_color_scheme( 'starship' );
 		$user    = get_userdata( $user_id );
 		$this->assertInstanceOf( \WP_User::class, $user );
 
@@ -170,7 +170,7 @@ class Sound extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_save_field(): void {
-		$user_id = $this->log_in_with_color_scheme( 'lcars' );
+		$user_id = $this->log_in_with_color_scheme( 'starship' );
 
 		// test 1: without nonce nothing is saved.
 		$_POST = array();
@@ -194,7 +194,7 @@ class Sound extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_save_field_with_invalid_nonce(): void {
-		$user_id = $this->log_in_with_color_scheme( 'lcars' );
+		$user_id = $this->log_in_with_color_scheme( 'starship' );
 
 		// test 1: a nonce for another action.
 		$_POST = array( Sound_Object::FIELD . '_nonce' => wp_create_nonce( 'another-action' ) );
@@ -213,8 +213,8 @@ class Sound extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_save_field_via_profile_hooks(): void {
-		$editor_id = $this->log_in_with_color_scheme( 'lcars', 'editor' );
-		$admin_id  = $this->log_in_with_color_scheme( 'lcars' );
+		$editor_id = $this->log_in_with_color_scheme( 'starship', 'editor' );
+		$admin_id  = $this->log_in_with_color_scheme( 'starship' );
 		if ( is_multisite() ) {
 			grant_super_admin( $admin_id );
 		}
@@ -244,7 +244,7 @@ class Sound extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_field_on_profile_page(): void {
-		$user_id = $this->log_in_with_color_scheme( 'lcars' );
+		$user_id = $this->log_in_with_color_scheme( 'starship' );
 		$user    = get_userdata( $user_id );
 		$this->assertInstanceOf( \WP_User::class, $user );
 
@@ -261,8 +261,8 @@ class Sound extends starshipConsoleAdminTests {
 	 * @return void
 	 */
 	public function test_save_field_without_permission(): void {
-		$admin_id = $this->log_in_with_color_scheme( 'lcars' );
-		$this->log_in_with_color_scheme( 'lcars', 'subscriber' );
+		$admin_id = $this->log_in_with_color_scheme( 'starship' );
+		$this->log_in_with_color_scheme( 'starship', 'subscriber' );
 
 		$_POST = array( Sound_Object::FIELD . '_nonce' => wp_create_nonce( Sound_Object::NONCE_ACTION ) );
 		Sound_Object::get_instance()->save_field( $admin_id );

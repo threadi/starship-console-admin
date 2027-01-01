@@ -33,7 +33,7 @@ async function playedTones(page): Promise<number[]> {
 
 // @ts-ignore
 test.beforeEach(async ({ page, wp }) => {
-    await wp.setColorScheme('lcars');
+    await wp.setColorScheme('starship');
     await wp.setSound(true);
     await page.addInitScript(RECORD_TONES);
 });
@@ -135,6 +135,6 @@ test('No sounds with another color scheme', async ({ page, wp }) => {
         await page.goto(wp.adminUrl('index.php'));
         await expect(page.locator('script[src*="/starship-console-admin/assets/js/sound.js"]')).toHaveCount(0);
     } finally {
-        await wp.setColorScheme('lcars');
+        await wp.setColorScheme('starship');
     }
 });

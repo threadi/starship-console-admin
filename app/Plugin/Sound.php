@@ -15,7 +15,7 @@ use WP_User;
 /**
  * Object which plays short signal tones on clicks in the dashboard.
  *
- * Only for users with the color scheme “LCARS”. Each user can switch the sounds off in the profile.
+ * Only for users with the color scheme "Starship Console". Each user can switch the sounds off in the profile.
  */
 class Sound {
 
@@ -103,7 +103,7 @@ class Sound {
 	/**
 	 * Return whether the sounds should be played in this request.
 	 *
-	 * In the dashboard, for users with the color scheme “LCARS” who did not switch the sounds off.
+	 * In the dashboard, for users with the color scheme "Starship Console" who did not switch the sounds off.
 	 *
 	 * @return bool
 	 */
@@ -171,7 +171,7 @@ class Sound {
 					<input type="checkbox" name="<?php echo esc_attr( self::FIELD ); ?>" id="<?php echo esc_attr( self::FIELD ); ?>" value="1" <?php checked( $this->is_enabled_for( $user->ID ) ); ?> />
 					<?php echo esc_html__( 'Play short signal tones when clicking controls', 'starship-console-admin' ); ?>
 				</label>
-				<p class="description"><?php echo esc_html__( 'Only with the color scheme “LCARS”.', 'starship-console-admin' ); ?></p>
+				<p class="description"><?php echo esc_html__( 'Only with the color scheme "Starship Console".', 'starship-console-admin' ); ?></p>
 			</td>
 		</tr>
 		<?php
@@ -185,6 +185,11 @@ class Sound {
 	 * @return void
 	 */
 	public function save_field( int $user_id ): void {
+		// bail if this is not a valid user ID.
+		if ( $user_id < 1 ) {
+			return;
+		}
+
 		// only with the field from the form, which contains the nonce.
 		if ( ! isset( $_POST[ self::FIELD . '_nonce' ] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST[ self::FIELD . '_nonce' ] ) ), self::NONCE_ACTION ) ) {
 			return;
